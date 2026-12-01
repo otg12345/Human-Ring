@@ -1578,6 +1578,16 @@ function step(){
 // ── 온라인 대전 (PeerJS로 두 기기를 직접 연결 · 방장 기기에서 게임을 돌리고 상대는 입력만 보냄) ──
 const NET_VER=(()=>{const s=(document.currentScript&&document.currentScript.text)||'';let h=7;for(let i=0;i<s.length;i+=5)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)})();   // 게임 코드가 조금이라도 다르면 값이 달라짐
 const NET_PREFIX='dummyfight-v1-';
+// ★ 학교처럼 직접 연결이 막힌 네트워크용 중계(TURN) 서버: metered.ca 'Open Relay' 무료 계정의 앱 이름과 API 키를 넣으면 켜짐 (비워 두면 기본 중계만 사용)
+const TURN_APP='',TURN_KEY='';
+let iceCache=null;
+async function iceConfig(){ // 기본 연결 서버 + (있으면) 443번 포트 중계 서버
+  if(iceCache)return iceCache;
+  const base=(window.peerjs&&peerjs.util&&peerjs.util.defaultConfig&&peerjs.util.defaultConfig.iceServers)||[{urls:'stun:stun.l.google.com:19302'}];
+  let extra=[];
+  if(TURN_APP&&TURN_KEY)try{const r=await fetch('https://'+TURN_APP+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(TURN_KEY));if(r.ok)extra=await r.json()}catch(e){}
+  return iceCache={iceServers:[...base,...(Array.isArray(extra)?extra:[])]};
+}
 const net={role:null,peer:null,conn:null,ok:false,me:0,myCh:0,peerCh:null,rh:{},rp:{},snap:null,sfxIn:[],sfxq:[],timer:0};
 const MVKEY=new Map(Object.keys(MOVES).map(k=>[MOVES[k],k]));
 function loadPeer(){
@@ -1617,9 +1627,9 @@ function netToLobby(tell){ // 전투 중 Esc: 둘 다 대기실로 (연결은 �
   if(tell)netSend({t:'lobby'});
   reset();phase='lobby';$('net').hidden=false;netMsg('대기실 · 캐릭터를 다시 고를 수 있어요.');netUI();syncLab();
 }
-function makeTransport(id){ // 테스트용 가짜 연결을 끼울 수 있게 분리
+function makeTransport(id,cfg){ // 테스트용 가짜 연결을 끼울 수 있게 분리
   if(window.__mkTransport)return window.__mkTransport(id);
-  return new Peer(id||undefined,{debug:0});
+  return new Peer(id||undefined,cfg?{debug:0,config:cfg}:{debug:0});
 }
 function bindConn(c){
   net.conn=c;
@@ -1637,12 +1647,22 @@ function netErr(e){
     t==='network'||t==='server-error'||t==='socket-error'?'연결 서버에 닿지 못했어요. 인터넷 연결을 확인해 주세요.':
     t==='browser-incompatible'?'이 브라우저는 온라인 대전을 지원하지 않아요. 크롬이나 엣지를 써 주세요.':'연결하지 못했어요. 다시 시도해 주세요.',true);
 }
-function waitTimeout(){clearTimeout(net.timer);net.timer=setTimeout(()=>{if(net.role&&!net.ok&&net.conn){netClose(true);openNet();netMsg('연결이 너무 오래 걸려요. 학교·회사 와이파이는 막혀 있을 수 있어요. 휴대폰 핫스팟이나 집 와이파이로 해 보세요.',true)}},20000)}
+function waitTimeout(){ // 연결 단계를 지켜보다가 막히면 이유를 알려 줌
+  clearTimeout(net.timer);const t0=Date.now();
+  const tick=()=>{if(!net.role||net.ok||!net.conn)return;
+    const pc=net.conn.peerConnection,st=pc&&pc.iceConnectionState;
+    if(st==='checking')netMsg('상대 기기를 찾았어요. 직접 연결을 시도하는 중… ('+((Date.now()-t0)/1000|0)+'초)');
+    if(st==='failed'||Date.now()-t0>25000){const role=net.role;netClose(true);openNet();
+      netMsg(st==='failed'||st==='checking'||st==='disconnected'?'방은 찾았지만 네트워크가 기기끼리 연결하는 걸 막고 있어요. 학교·회사 와이파이에서 자주 생겨요. 학교 와이파이를 쓰는 쪽이 휴대폰 핫스팟으로 바꾸면 대부분 돼요.':'연결이 너무 오래 걸려요. 둘 다 Ctrl+F5로 새로고침한 뒤 다시 해 보고, 학교 와이파이라면 휴대폰 핫스팟으로 해 보세요.',true);return}
+    net.timer=setTimeout(tick,500)};
+  net.timer=setTimeout(tick,500);
+}
 async function netHost(){
   netMsg('방을 만드는 중…');
   try{await loadPeer()}catch(e){netMsg('온라인 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',true);return}
   const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<5;i++)code+=A[Math.random()*A.length|0];
-  net.role='host';net.me=0;const p=net.peer=makeTransport(NET_PREFIX+code);
+  const cfg=window.__mkTransport?null:await iceConfig();
+  net.role='host';net.me=0;const p=net.peer=makeTransport(NET_PREFIX+code,cfg);
   p.on('open',()=>{if(net.peer!==p)return;$('nCodeTxt').textContent=code;netMsg('방을 만들었어요. 친구에게 아래 방 코드를 알려 주세요.');netUI()});
   p.on('connection',c=>{if(net.peer!==p)return;if(net.conn){try{c.close()}catch(e){}return}netMsg('친구가 들어오는 중…');bindConn(c);waitTimeout()});
   p.on('error',netErr);netUI();
@@ -1652,17 +1672,18 @@ async function netJoin(){
   if(code.length!==5){netMsg('방 코드 5자리를 입력해 주세요.',true);return}
   netMsg('방에 들어가는 중…');
   try{await loadPeer()}catch(e){netMsg('온라인 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',true);return}
-  net.role='guest';net.me=1;const p=net.peer=makeTransport(null);
-  p.on('open',()=>{if(net.peer!==p)return;bindConn(p.connect(NET_PREFIX+code,{reliable:true,serialization:'json'}));waitTimeout()});
+  const cfg=window.__mkTransport?null:await iceConfig();
+  net.role='guest';net.me=1;const p=net.peer=makeTransport(null,cfg);
+  p.on('open',()=>{if(net.peer!==p)return;netMsg('연결 서버에 접속했어요. 방 '+code+'을(를) 찾는 중…');bindConn(p.connect(NET_PREFIX+code,{reliable:true,serialization:'json'}));waitTimeout()});
   p.on('error',netErr);netUI();
 }
 function onNet(d){
   if(!d||typeof d!=='object')return;
   if(d.t==='hi'){
-    if(d.ver!==NET_VER){netSend({t:'ver'});netLost('상대와 게임 버전이 달라요. 둘 다 페이지를 새로고침한 뒤 다시 연결해 주세요.');return}
+    if(d.ver!==NET_VER){netSend({t:'ver'});netLost('상대와 게임 버전이 달라요. 둘 다 Ctrl+F5로 새로고침해서 최신 버전으로 맞춘 뒤 다시 연결해 주세요.');return}
     net.ok=true;clearTimeout(net.timer);net.peerCh=d.ch;
     netMsg(net.role==='host'?'친구가 들어왔어요! 캐릭터를 고르고 대전 시작을 누르세요.':'방에 들어왔어요! 캐릭터를 고르고 방장이 시작하기를 기다리세요.');netUI();return}
-  if(d.t==='ver'){netLost('상대와 게임 버전이 달라요. 둘 다 페이지를 새로고침한 뒤 다시 연결해 주세요.');return}
+  if(d.t==='ver'){netLost('상대와 게임 버전이 달라요. 둘 다 Ctrl+F5로 새로고침해서 최신 버전으로 맞춘 뒤 다시 연결해 주세요.');return}
   if(!net.ok)return;
   if(d.t==='ch'){net.peerCh=d.ch;netUI()}
   else if(d.t==='bye'){netLost('상대가 나갔어요.')}
