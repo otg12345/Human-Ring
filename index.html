@@ -1705,7 +1705,7 @@ async function netJoin(){
   p.on('error',netErr);netUI();
 }
 function onNet(d){
-  if(!d||typeof d!=='object')return;
+  if(!d||typeof d!=='object')return;net.heard=Date.now();
   if(d.t==='hi'){
     if(d.ver!==NET_VER){netSend({t:'ver',gv:GAME_VER});netLost('상대와 게임 버전이 달라요. 둘 다 Ctrl+F5로 새로고침해서 최신 버전으로 맞춘 뒤 다시 연결해 주세요.');netVerInfo(d.gv);return}
     net.ok=true;clearTimeout(net.timer);net.peerCh=d.ch;
@@ -1716,10 +1716,10 @@ function onNet(d){
   else if(d.t==='bye'){netLost('상대가 나갔어요.')}
   else if(d.t==='lobby'){if(phase!=='lobby')netToLobby(false)}
   else if(net.role==='host'&&d.t==='in'){net.rh=unpackK(d.h|0);const p=unpackK(d.p|0);for(const k in p)if(p[k])net.rp[k]=true}
-  else if(net.role==='guest'&&d.t==='go'){picks=d.picks;reset();phase='intro';$('net').hidden=true;$('title').hidden=true;net.snapQ=[];net.gs=null;net.sfxIn=[]}
+  else if(net.role==='guest'&&d.t==='go'){net.heard=Date.now();picks=d.picks;reset();phase='intro';$('net').hidden=true;$('title').hidden=true;net.snapQ=[];net.gs=null;net.sfxIn=[]}
   else if(net.role==='guest'&&d.t==='s'){if(phase==='lobby')return;(net.snapQ||(net.snapQ=[])).push(d);if(d.sfx&&d.sfx.length)net.sfxIn.push(...d.sfx)}
 }
-function netStart(){
+function netStart(){net.heard=Date.now();
   if(net.role!=='host'||!net.ok)return;
   picks=[net.myCh,net.peerCh!=null?net.peerCh:0];netSend({t:'go',picks});$('net').hidden=true;newMatch();
 }
@@ -1811,6 +1811,11 @@ $('tSave').onclick=e=>{e.target.blur();const u=$('tUser').value.trim(),p=$('tPas
 $('tClear').onclick=e=>{e.target.blur();try{localStorage.removeItem('dummyfight.turn')}catch(err){}iceCache=null;turnUI()};
 for(const id of ['tUser','tPass'])$(id).addEventListener('keydown',e=>e.stopPropagation());
 turnUI();
+// 창을 닫거나 새로고침할 때 상대에게 바로 알림
+addEventListener('pagehide',()=>{if(net.ok)netSend({t:'bye'})});
+// 4초 동안 상대 소식이 없으면 끊긴 걸로 처리 (갑자기 꺼진 경우)
+setInterval(()=>{if(!net.ok)return;netSend({t:'ping'});   // 창이 뒤에 가려져 있어도 1초마다 살아 있다고 알림
+  if(mode==='net'&&phase!=='lobby'&&net.heard&&Date.now()-net.heard>5000)netLost('상대와 연결이 끊겼어요.')},1000);
 $('nDiag').onclick=e=>{e.target.blur();netDiag()};
 $('nLeave').onclick=e=>{e.target.blur();toTitle()};
 
