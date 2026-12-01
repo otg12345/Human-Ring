@@ -1578,15 +1578,22 @@ function step(){
 // ── 온라인 대전 (PeerJS로 두 기기를 직접 연결 · 방장 기기에서 게임을 돌리고 상대는 입력만 보냄) ──
 const NET_VER=(()=>{const s=(document.currentScript&&document.currentScript.text)||'';let h=7;for(let i=0;i<s.length;i+=5)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)})();   // 게임 코드가 조금이라도 다르면 값이 달라짐
 const NET_PREFIX='dummyfight-v1-';
-// ★ 학교처럼 직접 연결이 막힌 네트워크용 중계(TURN) 서버: metered.ca 'Open Relay' 무료 계정의 앱 이름과 API 키를 넣으면 켜짐 (비워 두면 기본 중계만 사용)
+// ★ 학교처럼 직접 연결이 막힌 네트워크용 중계(TURN): 기본으로 Open Relay 공개 중계를 씀. metered.ca 무료 계정의 앱 이름·API 키를 넣으면 개인 중계도 추가됨
 const TURN_APP='',TURN_KEY='';
 let iceCache=null;
 async function iceConfig(){ // 기본 연결 서버 + (있으면) 443번 포트 중계 서버
   if(iceCache)return iceCache;
   const base=(window.peerjs&&peerjs.util&&peerjs.util.defaultConfig&&peerjs.util.defaultConfig.iceServers)||[{urls:'stun:stun.l.google.com:19302'}];
   let extra=[];
-  if(TURN_APP&&TURN_KEY)try{const r=await fetch('https://'+TURN_APP+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(TURN_KEY));if(r.ok)extra=await r.json()}catch(e){}
-  return iceCache={iceServers:[...base,...(Array.isArray(extra)?extra:[])]};
+  try{ // 가입 없이 쓰는 Open Relay 공개 중계 (공개된 공유 비밀값으로 24시간짜리 접속 정보를 만듦)
+    const user=(Math.floor(Date.now()/1000)+86400)+':humanring';
+    const k=await crypto.subtle.importKey('raw',new TextEncoder().encode('openrelayprojectsecret'),{name:'HMAC',hash:'SHA-1'},false,['sign']);
+    const sig=new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(user)));
+    const pass=btoa(String.fromCharCode(...sig)),H='staticauth.openrelay.metered.ca';
+    extra.push({urls:['turn:'+H+':80','turn:'+H+':80?transport=tcp','turn:'+H+':443','turn:'+H+':443?transport=tcp','turns:'+H+':443?transport=tcp'],username:user,credential:pass});
+  }catch(e){}
+  if(TURN_APP&&TURN_KEY)try{const r=await fetch('https://'+TURN_APP+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(TURN_KEY));if(r.ok){const j=await r.json();if(Array.isArray(j))extra.push(...j)}}catch(e){}
+  return iceCache={iceServers:[...base,...extra]};
 }
 const net={role:null,peer:null,conn:null,ok:false,me:0,myCh:0,peerCh:null,rh:{},rp:{},snap:null,sfxIn:[],sfxq:[],timer:0};
 const MVKEY=new Map(Object.keys(MOVES).map(k=>[MOVES[k],k]));
