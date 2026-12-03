@@ -108,7 +108,9 @@ body{padding:0!important;margin:0;display:grid;place-items:center;background:#0b
   <li><b>공격</b> <kbd data-bind="0.atk"></kbd> 빠른 잽</li>
   <li><b>딥킥</b> 같은 방향키 두 번 + <kbd data-bind="0.smash"></kbd> · 한 발 내딛으며 앞차기로 상대를 멀리 밀어냄</li>
   <li><b>내려찍기</b> 공중에서 콤보 4타 차례에 <kbd data-bind="0.lc"></kbd> · 아래로 내리꽂음 (가드 무시·제압)</li>
-  <li><b>가드·회피</b> <kbd data-bind="0.g"></kbd> 가드 · 가드 중 방향키는 구르기 · 공중에서 <kbd data-bind="0.g"></kbd> 공중 회피</li>
+  <li><b>가드·회피</b> <kbd data-bind="0.g"></kbd> 가드 · 공중에서 <kbd data-bind="0.g"></kbd> 공중 회피</li>
+  <li><b>대시</b> <kbd data-bind="0.dash"></kbd> · 누른 방향(없으면 앞)으로 순간적으로 튀어 나감 · 잠깐 무적 · 상대를 지나칠 수 있음 · 가드 중·공중에서도 가능</li>
+  <li><b>탈출 대시</b> 맞아서 못 움직일 때(경직·스턴·제압) <kbd data-bind="0.dash"></kbd> · 빠져나오며 잠깐 무적 · 15초마다 1번 (가드 게이지 옆 노란 다이아몬드) · 아주 세게 날아가는 중엔 못 씀</li>
   <li><b>KO</b> 데미지(%)가 쌓일수록 멀리 날아감 · 화면 위쪽 끝까지 날아가면 KO · 세게 날아가다 벽에 부딪히면 튕겨 나옴</li>
  </ul></section>
  <section><h3>크래시 더미</h3><p class="sub">기본 캐릭터 · 모든 기술이 기준</p><ul>
@@ -128,7 +130,7 @@ body{padding:0!important;margin:0;display:grid;place-items:center;background:#0b
    <li>각성이 끝나면 13초 뒤 다시 사용 가능 (머리 위에 남은 시간 표시)</li></ul></li>
   <li><b>박치기</b> 각성 중 <kbd data-bind="0.smash"></kbd> · 각성할 때마다 1번
    <ul><li>웅크렸다가 바라보는 방향으로 날아가 머리로 들이받음 · 20 데미지</li>
-   <li><b>가드·구르기·공중 회피로 못 막음</b> → 점프로 넘기거나 멀리 피해야 함</li><li>가드하고 있으면 <b>피해·넉백 15% 감소</b></li>
+   <li><b>가드·대시·공중 회피로 못 막음</b> → 점프로 넘기거나 멀리 피해야 함</li><li>가드하고 있으면 <b>피해·넉백 15% 감소</b></li>
    <li>날아가는 동안은 머리만 맞음 · 착지하면 엎어졌다 일어나는 빈틈</li></ul></li>
   <li><b>1스킬 · 물레방아</b> <kbd data-bind="0.rise"></kbd> · 몸을 말고 앞으로 굴러감
    <ul><li>닿을 때마다 2 데미지 · 한 번 구를 때 최대 5타 (10 데미지)</li>
@@ -155,14 +157,14 @@ body{padding:0!important;margin:0;display:grid;place-items:center;background:#0b
   <li><b>콤보</b> <kbd data-bind="0.lc"></kbd> 1~4타 · <b>잽</b> <kbd data-bind="0.atk"></kbd></li>
   <li><b>1스킬</b> <kbd data-bind="0.rise"></kbd> · <b>2스킬</b> <kbd data-bind="0.smash"></kbd> (캐릭터마다 다름)</li>
   <li><b>딥킥</b> 같은 방향키 두 번 + <kbd data-bind="0.smash"></kbd></li>
-  <li><b>가드</b> <kbd data-bind="0.g"></kbd> · 가드 중 방향키 구르기 · 공중에서 공중 회피</li>
-  <li><b>구르기</b> 4번 · 다 쓰면 6초 뒤 4번 모두 충전 (가드 게이지 옆 네모 칸)</li>
+  <li><b>가드</b> <kbd data-bind="0.g"></kbd> · 공중에서 공중 회피</li>
+  <li><b>대시</b> <kbd data-bind="0.dash"></kbd> · 6번 · 다 쓰면 6초 뒤 6번 모두 충전 (가드 게이지 옆 네모 칸) · 4타가 맞은 뒤에 쓰면 후딜을 끊고 대시</li>
  </ul></section>
  <section><h3>2P (2인 대전)</h3><ul>
   <li><b>이동</b> <kbd data-bind="1.l"></kbd> <kbd data-bind="1.r"></kbd> · <b>점프</b> <kbd data-bind="1.jump"></kbd> · <b>낙하</b> <kbd data-bind="1.d"></kbd></li>
   <li><b>콤보</b> <kbd data-bind="1.lc"></kbd> · <b>잽</b> <kbd data-bind="1.atk"></kbd></li>
   <li><b>1스킬</b> <kbd data-bind="1.rise"></kbd> · <b>2스킬</b> <kbd data-bind="1.smash"></kbd></li>
-  <li><b>가드</b> <kbd data-bind="1.g"></kbd></li>
+  <li><b>가드</b> <kbd data-bind="1.g"></kbd> · <b>대시</b> <kbd data-bind="1.dash"></kbd></li>
  </ul></section>
  <section><h3>모드별</h3><ul>
   <li><b>캐릭터 고르기</b> 방향키 이동 · 공격 키나 Enter로 확정 · 가드 키로 취소</li>
@@ -515,19 +517,18 @@ const A={idle:seq('idle',5),run:seq('run',5)};
 const MAIN={x0:-900,x1:2180,h:0};   // 바닥을 화면 밖까지 이어 붙여 낭떠러지 없음
 const PLATS=[{x0:350,x1:530,h:130},{x0:750,x1:930,h:130},{x0:550,x1:730,h:260}];
 const BLAST={x0:-250,x1:1530,h0:-380,h1:720};
-const COMBO_MOVE=1.3;
-let AWK_CMB_PCT=150;   // ★ 각성 중 평타 전진 속도: 상대 넉백율(%)이 이만큼 오를 때마다 기본 속도만큼 더 빨라짐 (최대 300%까지 반영)
-const comboMove=(f,o)=>f.awake>0?COMBO_MOVE*(1+Math.min(o.pct||0,300)/AWK_CMB_PCT):COMBO_MOVE;   // 각성: 상대가 많이 맞아 멀리 날아갈수록 더 빠르게 따라붙음   // ★ 평타 중 앞으로 가는 속도 (0이면 제자리)
+const COMBO_MOVE=2.4;   // ★ 평타 중 앞으로 가는 속도 (0이면 제자리)
+const comboMove=f=>COMBO_MOVE*(f.awake>0?1.25:1);   // ★ 평타(1~4타) 중 앞 방향키: 누르는 동안 일정한 속도로만 전진 (자동으로 따라붙지 않음 · 거리는 플레이어가 조절) · 각성 중 1.25배
 const GRAV=.62, FALL=11, FASTFALL=17, RUN=6.2, AIR=5.4, JUMP=13.2, JUMP2=12.4, BODY=130;
 
 // ── 기술: f=[준비, 타격] 프레임, limb=타격에 쓰는 부위, kb=기본 넉백, grow=%당 증가, ang=날아가는 각도 ──
 const MOVES={
  jab:  {name:'잽',        f:['jab_0','jab_1'],    dur:18,hit:[4,8],  limb:5,dmg:3, kb:3.4,grow:.025,ang:35},
  spike:{name:'내려찍기',  f:['slam_0','slam_5'], seq:[0,1,2,3,4,5],pre:'slam_', dur:46,hit:[3,40], limb:9,dmg:11,kb:6,  grow:.07, ang:-80,slam:1,box:f=>({p:[[f.x-30,f.y+36],[f.x+f.face*80,f.y+36],[f.x+f.face*80,f.y-70],[f.x-30,f.y-70]]})},
- c1:{name:'1타 잽',        f:['jab_0','jab_1'],    dur:16,hit:[3,7],  limb:5,dmg:3, kb:2,  grow:.01, ang:20,c:1},
- c2:{name:'2타 스트레이트',f:['two_0','two_4'],seq:[0,1,2,4,5,11,13,15,17,18],pre:'two_',dur:20,hit:[4,9],  limb:3,dmg:4, kb:2.2,grow:.01, ang:20,c:2},   // 10프레임 시트: 장전→뻗기→유지→회수
- c3:{name:'3타 킥',        f:['kick_0','kick_4'],seq:[0,2,4,5,7,9,11,13,15,17,19,20],pre:'kick_',dur:22,hit:[6,10],limb:9,dmg:6,kb:3.2,grow:.014,ang:28,c:3},   // 12프레임 킥: 준비→무릎→발차기→유지→회수→착지→대기
- c4:{name:'4타 회전 발차기',f:['spin_0','spin_4'],seq:[0,3,6,9,12,20,24,28,32,36,40,44],dur:50,hit:[10,19],limb:9,dmg:10,kb:9,grow:.13,ang:38,c:4},   // 12프레임 시트: 준비→회전→발차기→타격→회수→착지→대기
+ c1:{name:'1타 잽',        f:['jab_0','jab_1'],    dur:16,hit:[3,7],  limb:5,dmg:2, kb:2,  grow:.01, ang:20,c:1},
+ c2:{name:'2타 스트레이트',f:['two_0','two_4'],seq:[0,1,2,4,5,11,13,15,17,18],pre:'two_',dur:20,hit:[4,9],  limb:3,dmg:3, kb:2.2,grow:.01, ang:20,c:2},   // 10프레임 시트: 장전→뻗기→유지→회수
+ c3:{name:'3타 킥',        f:['kick_0','kick_4'],seq:[0,2,4,5,7,9,11,13,15,17,19,20],pre:'kick_',dur:22,hit:[6,10],limb:9,dmg:5,kb:3.2,grow:.014,ang:28,c:3},   // 12프레임 킥: 준비→무릎→발차기→유지→회수→착지→대기
+ c4:{name:'4타 회전 발차기',f:['spin_0','spin_4'],seq:[0,3,6,9,12,20,24,28,32,36,40,44],dur:50,hit:[10,19],limb:9,dmg:9,kb:8.5,grow:.12,ang:38,c:4},   // 12프레임 시트: 준비→회전→발차기→타격→회수→착지→대기
  fsmash:{name:'사이드 킥',  f:['side_kick_0','side_kick_6'], seq:[0,2,4,7,14,18,20,22,24,32,39,45],pre:'side_kick_', dur:52,hit:[18,25],limb:9,dmg:15,kb:7.6,grow:.17, ang:36,smash:1},
  teep:{name:'딥킥',    f:['teep_0','teep_3'], seq:[0,4,6,8,19,25],pre:'teep_', dur:32,hit:[6,13], limb:9,dmg:9, kb:9.5,grow:.12, ang:9,teep:1},   // 공통 기술: 방향키 두 번 + 사이드 킥 키 (앞차기로 밀어냄)
  road: {name:'로드스터',f:['rdz_0','rdz_0'],seq:[0],pre:'rdz_',dur:9999,hit:[9999,9999],dmg:0,kb:0,grow:0,ang:0,road:1},   // elon musk 2스킬 로드스터: 차로 변신해서 땅에서 운전 (피해 없음)
@@ -550,11 +551,11 @@ const AILV=[
 let cpuLv=1;try{const v=+localStorage.getItem('dummyfight.cpu');if(localStorage.getItem('dummyfight.cpu')!==null&&v>=0&&v<AILV.length)cpuLv=v}catch(e){}
 function setCpuLv(v){cpuLv=(v+AILV.length)%AILV.length;try{localStorage.setItem('dummyfight.cpu',cpuLv)}catch(e){}const el=document.getElementById('cpuLv');if(el)el.value=cpuLv}
 const MAP=[
- {l:['KeyA'],r:['KeyD'],u:['KeyW'],d:['KeyS'],jump:['KeyW','Space'],atk:['KeyQ'],smash:['KeyR'],lc:['Mouse0'],rise:['KeyE'],g:['KeyF']},
- {l:['ArrowLeft'],r:['ArrowRight'],u:['ArrowUp'],d:['ArrowDown'],jump:['ArrowUp'],atk:['Period','Numpad1'],smash:['Quote'],lc:['Slash','Numpad2'],rise:['Comma','Numpad3'],g:['ShiftRight','Numpad0']}];
+ {l:['KeyA'],r:['KeyD'],u:['KeyW'],d:['KeyS'],jump:['KeyW','Space'],atk:['KeyQ'],smash:['KeyR'],lc:['Mouse0'],rise:['KeyE'],g:['KeyF'],dash:['ShiftLeft']},
+ {l:['ArrowLeft'],r:['ArrowRight'],u:['ArrowUp'],d:['ArrowDown'],jump:['ArrowUp'],atk:['Period','Numpad1'],smash:['Quote'],lc:['Slash','Numpad2'],rise:['Comma','Numpad3'],g:['ShiftRight','Numpad0'],dash:['Semicolon','NumpadDecimal']}];
 let GAMEKEYS=new Set();
 // ── 키 설정 (모든 동작) ──
-const ACTS=[['l','왼쪽 이동'],['r','오른쪽 이동'],['u','위 (공중 회피 방향)'],['d','아래 (빠른 낙하·발판 내려가기)'],['jump','점프'],['g','가드 / 공중 회피'],['lc','콤보'],['atk','공격'],['rise','1스킬'],['smash','2스킬']];   // 1스킬=E(상승기 자리), 2스킬=R(사이드 킥 자리)
+const ACTS=[['l','왼쪽 이동'],['r','오른쪽 이동'],['u','위 (공중 회피 방향)'],['d','아래 (빠른 낙하·발판 내려가기)'],['jump','점프'],['g','가드 / 공중 회피'],['dash','대시'],['lc','콤보'],['atk','공격'],['rise','1스킬'],['smash','2스킬']];   // 1스킬=E(상승기 자리), 2스킬=R(사이드 킥 자리)
 const SHARE=(a,b)=>(a==='u'&&b==='jump')||(a==='jump'&&b==='u');   // 위와 점프는 같은 키를 함께 써도 됨
 const DEFAULTS=MAP.map(m=>Object.fromEntries(ACTS.map(([a])=>[a,[...m[a]]])));
 const RESERVED=['Escape','KeyH','KeyP','KeyN','KeyT','Minus','Equal','NumpadSubtract','NumpadAdd','Tab','CapsLock','ContextMenu','NumLock','ScrollLock','PrintScreen','Pause'];
@@ -769,7 +770,7 @@ const CHARS=[
   
    moves:{c1:{name:'1타 배트',f:['mk1_0','mk1_5'],hb:'jab_1',seq:[0,1,2,3,8,12],pre:'mk1_'},spike:{f:['mksd_0','mksd_5'],seq:[0,2,3,5,7,9],pre:'mksd_'},c2:{name:'2타 하이킥',f:['mkk_0','mkk_4'],hb:'two_4',seq:[0,1,3,4,11],pre:'mkk_'},jab:{f:['mk1_0','mk1_5'],hb:'jab_1',seq:[0,1,2,4,9,13],pre:'mk1_'},
      c3:{name:'3타 풀스윙',f:['mk3_0','mk3_5'],hb:'kick_4',seq:[0,1,2,3,4,6],pre:'mk3_'},
-     c4:{name:'4타 내려치기',f:['mk4_0','mk4_7'],hb:'spin_4',seq:[0,4,7,10,13,16,32,42],pre:'mk4_',kb:6.3,grow:.09,ang:25}},   // 내려치기라 덜 날아감: 넉백 약 70% (기본 kb 9·grow .13 → 6.3·.09), 각도 38°→25° (위로 덜 뜸)   // 4타: 배트 내려치기 사진 6장 (+되돌아오는 2장은 같은 사진) · 판정·타이밍은 기본 4타
+     c4:{name:'4타 내려치기',f:['mk4_0','mk4_7'],hb:'spin_4',seq:[0,4,7,10,13,16,32,42],pre:'mk4_',kb:7.2,grow:.102,ang:25}},   // 내려치기라 조금 덜 날아감: 기본 4타의 약 85% (기본 kb 8.5·grow .12 → 7.2·.102) · 각도 25°, 각도 38°→25° (위로 덜 뜸)   // 4타: 배트 내려치기 사진 6장 (+되돌아오는 2장은 같은 사진) · 판정·타이밍은 기본 4타
    anim:{idle:['mki_0','mki_1'],run:['mkz_0','mkz_1']},animRate:{idle:16,run:8},   // 대기 2장 · 달리기 2장 번갈아
    stats:{speed:1,jump:1,power:1,weight:1},sprites:null,
    frames:{
@@ -864,7 +865,7 @@ const slotRect=i=>({x:SEL.x0+(i%SEL.cols)*(SEL.w+SEL.gap),y:SEL.y0+Math.floor(i/
 const slotAt=(x,y)=>{for(let i=0;i<SEL.cols*SEL.rows;i++){const r=slotRect(i);if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return i}return -1};
 const inMenu=()=>phase==='title'||phase==='select'||phase==='lobby';
 let mode='cpu',F=[],phase='title',pt=0,tick=0,fx=[],stop=0,shake=0,showBox=false,winner=0,sel=0,cam={x:640,h:120,z:1};
-function mk(i){return{i,ch:picks[i],rolls:ROLL_MAX,rollT:0,sH:0,sD:0,sK:0,sC:0,cN:0,awakeCD:AWAKE_START,x:i?800:480,y:0,vx:0,vy:0,z:0,face:i?-1:1,pct:0,stock:3,st:'idle',t:0,ground:true,jumps:1,riseUsed:false,airDodge:false,
+function mk(i){return{i,ch:picks[i],rolls:ROLL_MAX,rollT:0,sH:0,sD:0,sK:0,sC:0,cN:0,awakeCD:mode==='tr'?0:AWAKE_START,marsCD:mode==='tr'?0:SKILL_START,rdCD:mode==='tr'?0:SKILL_START,wheelCD:mode==='tr'?0:WHEEL_CD,brkCD:mode==='tr'?0:SKILL_START,x:i?800:480,y:0,vx:0,vy:0,z:0,face:i?-1:1,pct:0,stock:3,st:'idle',t:0,ground:true,jumps:1,riseUsed:false,airDodge:false,
   shield:100,move:null,done:false,charge:0,charging:false,stun:0,inv:0,drop:0,spin:0,dead:0,combo:0,upLift:false,want:0,cmb:0,cmbT:0,cd:0,buf:false,ai:{t:0,cmd:{}}}}
 function set(f,s){f.st=s;f.t=0}
 const items=[...document.querySelectorAll('#menu button')], MODEIDS={mCpu:'cpu',m2p:'2p',mTr:'tr',mNet:'net'};
@@ -1074,6 +1075,7 @@ function ai(f,o){ // CPU: 지금 있는 기술(1~4타 콤보·잽·사이드 킥
   const out=()=>({h,p});
   const W0=80,W1=1200;                                   // 보이지 않는 벽 (구석에 몰리면 위험)
   const KILL=o.pct>=170;                                 // 모은 사이드 킥이면 위로 날려 KO 가능한 정도
+  if(canBreak(f)&&(o.st==='atk'||f.st==='stunned'||f.stun-f.t>30)&&Math.abs(o.x-f.x)<260&&R()<.04+LV.evade*.12){p.dash=true;if(R()<.5)h[o.x>f.x?'l':'r']=true;return out()}   // 콤보·제압 중이면 가끔 탈출 대시
   if(f.st==='hit'||f.st==='stunned'||f.st==='land'){a.guard=a.smash=a.jumpHit=0;a.plan=null;a.keep=false;if(f.st==='hit')h[f.x<640?'r':'l']=true;return out()}
   if(o.st==='dead'||o.st==='spawn'){a.guard=a.smash=a.jumpHit=0;if(Math.abs(f.x-640)>60)h[f.x<640?'r':'l']=true;return out()}
   if(f.st==='spawn'){if(f.t>35)h.d=true;return out()}
@@ -1145,7 +1147,7 @@ function ai(f,o){ // CPU: 지금 있는 기술(1~4타 콤보·잽·사이드 킥
   if(o.st==='atk'&&o.move.mars&&o.t>=MARS_UP){
     const rx=o.x,ry=o.y+MARS_H,c=Math.cos(o.ra||0),s=Math.sin(o.ra||0),vx=f.x-rx,vy=f.y+80-ry,along=vx*c+vy*s,lat=Math.abs(-vx*s+vy*c);
     if(along>0&&along<170+cpuLv*25&&lat<100&&(a.rkTry??(a.rkTry=R()<LV.guard+LV.evade)))
-    {if(f.st==='shield'){if(along<105&&f.rolls>0){p[dx>0?'r':'l']=true;a.guard=0}else h.g=true;return out()}   // 가까워지면 로켓 쪽으로 굴러서 무적으로 통과
+    {if(f.st==='shield'){if(along<105&&f.rolls>0){h[dx>0?'r':'l']=true;p.dash=true;a.guard=0}else h.g=true;return out()}   // 가까워지면 로켓 쪽으로 굴러서 무적으로 통과
      if(f.ground&&(f.st==='idle'||f.st==='run')){if(ry<f.y+70&&R()<.35){p.jump=true;return out()}h.g=true;a.guard=3;return out()}
      if(!f.ground&&f.st==='air'&&!f.airDodge&&along<110){p.g=true;h[ry>f.y+80?'d':'u']=true;return out()}}
   } else a.rkTry=undefined;
@@ -1169,7 +1171,7 @@ function ai(f,o){ // CPU: 지금 있는 기술(1~4타 콤보·잽·사이드 킥
       if(f.st==='shield'){
         h.g=true;
         const cornered=dx>0?f.x<W0+90:f.x>W1-90;
-        if((a.plan==='evade'||f.shield<20)&&f.rolls>0){p[cornered?toward:away]=true;a.plan=null}   // 구석이면 상대 뒤로 구르기
+        if((a.plan==='evade'||f.shield<20)&&f.rolls>0){h[cornered?toward:away]=true;p.dash=true;a.plan=null}   // 구석이면 상대 뒤로 구르기
         a.guard=4;return out()}
       if(f.ground&&(f.st==='idle'||f.st==='run')){
         if(f.shield>25){h.g=true;a.guard=4}else h[away]=true;
@@ -1286,7 +1288,7 @@ function marsNose(f){ // 로켓 앞쪽만 때리는 판정: 앞끝에서 뒤로 
 function marsOff(f,boom){ // 로켓에서 내림
   f.done=true;f.drop=0;set(f,'air');f.vx*=.3;f.vy=boom?7:4;f.jumps=Math.max(f.jumps,1);
   fx.push({k:'smoke',x:f.x,y:f.y+MARS_H-20,t:0},{k:'smoke',x:f.x-f.face*35,y:f.y+MARS_H-10,t:4})}
-const MARS_BR=75,MARS_BLAST={name:'로켓 폭발',dmg:5,kb:5,grow:.08,ang:50,mblast:1};   // 빗나가서 벽·바닥에 터지면 약하게 (반경 75 · 5%) — 앞부분 직격은 14% 그대로   // 벽·천장·바닥에 부딪혀 터질 때: 반경 110 안이면 8%
+const MARS_PIN_KB=.55,MARS_BR=75,MARS_BLAST={name:'로켓 폭발',dmg:5,kb:5,grow:.08,ang:50,mblast:1};   // 빗나가서 벽·바닥에 터지면 약하게 (반경 75 · 5%) — 앞부분 직격은 14% 그대로   // 벽·천장·바닥에 부딪혀 터질 때: 반경 110 안이면 8%
 function marsBlast(f,bx,by){ // 폭발 범위 피해: 폭발 중심에서 반경 MARS_BR 안에 몸이 닿으면 맞음 (가드하면 20% 감소, 구르기 무적이면 안 맞음)
   const o=F[1-f.i];if(!o)return;const mv=f.move,dn=f.done,R_=MARS_BR;
   f.move={...MARS_BLAST,box:()=>({p:Array.from({length:12},(_,i)=>[bx+Math.cos(i*Math.PI/6)*R_,by+Math.sin(i*Math.PI/6)*R_])})};
@@ -1348,7 +1350,7 @@ function roadHurt(f){ // 로드스터 맞는 판정: 차체(뒤 104 ~ 앞 121, �
   return[R(-104,121,2,36),R(-60,55,36,RD_HT/RD_SC)]}
 function roadEnd(f){f.rdB=0;f.rdBc=0;f.rdKeep=false;fx.push({k:'smoke',x:f.x,y:f.y+20,t:0},{k:'smoke',x:f.x+f.face*40,y:f.y+15,t:3})}
 function startMove(f,k){
-  f.move=charMove(f,k);f.done=false;f.charge=0;f.charging=!!MOVES[k].smash;set(f,'atk');f.buf=false;   // 3타 킥: 제자리에서 (뜨지 않음)
+  f.move=charMove(f,k);f.done=false;f.c4Hit=false;f.charge=0;f.charging=!!MOVES[k].smash;set(f,'atk');f.buf=false;   // 3타 킥: 제자리에서 (뜨지 않음)
 }
 function skill(f,k){ // 내려찍기: 급강하
   f.hopY=null;f.want=0;f.cmb=0;f.cmbT=0;
@@ -1356,6 +1358,7 @@ function skill(f,k){ // 내려찍기: 급강하
   startMove(f,'spike');
   f.cd=60;   // 4타 자리의 기술이므로 평타 쿨타임 적용 (기술이 끝난 뒤부터 줄어듦)
 }
+const SKILL_START=600;   // 경기(라운드) 시작 후 바로 못 씀: 로켓·로드스터 10초, 물레방아 6.5초(WHEEL_CD), 각성 15초 · 연습 모드는 바로 사용 가능
 const AWAKE_T=420, AWAKE_CD=780, AWAKE_START=900;   // AWAKE_START: 경기 시작 후 각성을 쓸 수 있기까지 (15초)   // 흘러 넘치는 에너지: 각성 7초, 끝난 뒤 재사용 대기 13초 (60틱=1초)
 function awaken(f){ // ishowspeed R 스킬: 각성
   f.awake=AWAKE_T;f.hbUsed=false;
@@ -1433,14 +1436,15 @@ function physics(f){
     f.ground=true;f.vy=0;f.jumps=1;f.riseUsed=false;f.airDodge=false;f.fast=false;f.upLift=false;f.want=0;
     f.crash=f.st==='atk'&&!!f.move.hbutt;   // 박치기 뒤 착지: 엎어졌다 일어남
     if(f.st==='atk'&&f.move.road){f.vy=0;f.rdHov=false;f.rdMv=false;f.rdKeep=false;fx.push({k:'smoke',x:f.x-60,y:f.y,t:0},{k:'smoke',x:f.x+60,y:f.y,t:2})}   // 로드스터는 착지해도 계속 운전
-    else if(f.st!=='hit'&&!(f.st==='atk'&&f.move.c)){const lag=f.crash?40:f.st==='helpless'?18:f.st==='atk'?12:6;set(f,'land');f.stun=lag;f.vx*=f.crash?.25:.4;if(f.crash)fx.push({k:'smoke',x:f.x,y:f.y,t:0},{k:'smoke',x:f.x+f.face*40,y:f.y,t:3})}
+    else if(f.st!=='hit'&&f.st!=='roll'&&!(f.st==='atk'&&f.move.c)){const lag=f.crash?40:f.st==='helpless'?18:f.st==='atk'?12:6;set(f,'land');f.stun=lag;f.vx*=f.crash?.25:.4;if(f.crash)fx.push({k:'smoke',x:f.x,y:f.y,t:0},{k:'smoke',x:f.x+f.face*40,y:f.y,t:3})}
   }
 }
 function update(f,o){
   if(f.st==='dead'){if(--f.dead<=0&&f.stock>0)respawn(f);return}
   const {h,p}=ctrl(f,o);f.t++;tapTrack(f,p);
   if(f.skid>0){f.skid--;if(f.skid%3===0&&f.y<=1)fx.push({k:'smoke',x:f.x-Math.sign(f.vx||1)*20,y:f.y,t:0})}
-  if(f.awakeCD>0)f.awakeCD--;if(f.wheelCD>0)f.wheelCD--;if(f.marsCD>0)f.marsCD--;if(f.rdCD>0)f.rdCD--;
+  if(f.awakeCD>0)f.awakeCD--;if(f.wheelCD>0)f.wheelCD--;if(f.marsCD>0)f.marsCD--;if(f.rdCD>0)f.rdCD--;if(f.brkCD>0)f.brkCD--;
+  if(p.dash&&canBreak(f))breakOut(f,h);   // 맞는 중 대시 키: 탈출 대시
   if(f.rolls<=0){if(++f.rollT>=ROLL_RE){f.rollT=0;f.rolls=ROLL_MAX}}else f.rollT=0;   // 구르기: 다 써야만 6초 타이머 시작
   if(f.awake>0){if(--f.awake===0){f.awakeCD=AWAKE_CD;fx.push({k:'smoke',x:f.x,y:f.y+60,t:0})}else if(tick%4===0)fx.push({k:'dark',x:f.x+(Math.random()-.5)*60,y:f.y+20+Math.random()*120,t:0})}
   if(f.inv>0)f.inv--;if(f.drop>0)f.drop--;if(f.cmbT>0)f.cmbT--;if(f.cd>0&&!(f.st==='atk'&&(isMv(f.move,'spike'))))f.cd--;
@@ -1455,7 +1459,8 @@ function update(f,o){
     else if((p.s1||p.s2)&&jump(f)){if(p.s2)f.want=1}
     else if((p.lc||h.lc)&&f.cd<=0){const i=f.cmbT>0?f.cmb:0;if(h.l||h.r)f.face=h.r?1:-1;f.cmb=(i+1)%4;startMove(f,'c'+(i+1))}   // 좌클릭 4연타 (꾹 누르면 자동)
     else if(attacks(f,h,p)){}
-    else if(h.g){set(f,'shield');f.vx=0}
+    else if(p.dash&&f.rolls>0&&f.ground)dash(f,h);   // 대시 (가드와 따로)
+    else if(h.g){set(f,'shield');f.vx=0;guardFace(f,h)}
     else if(p.d&&f.y>0){f.drop=14;f.ground=false;f.y-=2;set(f,'air')}
     else if(h.l||h.r){f.face=h.r?1:-1;f.vx=RUN*chs(f).speed*f.face;if(st!=='run')set(f,'run')}
     else{f.vx*=.6;if(st!=='idle')set(f,'idle')}
@@ -1464,25 +1469,31 @@ function update(f,o){
     if(f.want&&f.vy<=0){f.want=0;skill(f,'spike');return}
     steer(f,h,.55);
     if(p.d&&f.vy<3){f.fast=true;f.vy=Math.min(f.vy,-FASTFALL*.7)}
-    if(p.g&&!f.airDodge){f.airDodge=true;set(f,'dodge');f.inv=22;f.vx=(h.r?7:h.l?-7:0);f.vy=h.u?7:h.d?-9:2}
+    if(p.dash&&f.rolls>0){dash(f,h);f.vy=0}   // 공중 대시: 잠깐 수평으로 날아감 (대시 횟수 사용)
+    else if(p.g&&!f.airDodge){f.airDodge=true;set(f,'dodge');f.inv=22;f.vx=(h.r?7:h.l?-7:0);f.vy=h.u?7:h.d?-9:2}
     else if(p.jump&&jump(f)){}
     else attacks(f,h,p);
   } else if(st==='shield'){
-    f.vx*=.6;f.shield-=.32;
+    f.vx*=.6;f.shield-=.32;if(h.l!==h.r)f.face=h.r?1:-1;   // 가드 중 방향키: 그쪽을 봄 (가드는 모든 방향을 막고, 가드에서 바로 치는 공격 방향이 바뀜)
     if(f.shield<=0)shieldBreak(f);
-    else if((p.l||p.r)&&f.rolls>0){f.face=p.r?-1:1;f.vx=p.r?11:-11;set(f,'roll');f.inv=19;f.rolls--}   // 남은 구르기가 없으면 가드만 유지
+    else if(p.dash&&f.rolls>0&&f.ground)dash(f,h);   // 가드 중에도 대시 키로 빠져나갈 수 있음   // 남은 구르기가 없으면 가드만 유지
     else if(p.jump){jump(f)}
     else if(p.atk||p.smash||p.rise)attacks(f,h,p);
     else if(!h.g)set(f,'idle');
   } else if(st==='roll'){
-    f.vx*=.93;
+    if(p.dash&&f.t>=DASH_BUF)f.dashBuf=true;   // 대시 중 다시 누르면 기억해 둠
+    if(f.dashBuf&&f.t>=DASH_CHAIN&&f.rolls>0){f.dashBuf=false;const air=!f.ground;dash(f,h);if(air)f.vy=0;return}   // 연타: 0.2초부터 바로 다음 대시 (남은 횟수만큼)
+    f.vx*=DASH_F;
+    if(!f.ground)f.vy+=GRAV*(f.t<14?1:.5);   // 공중 대시: 처음 0.23초는 높이 유지, 그 뒤 천천히 떨어짐
     const nx=f.x+f.vx; if((f.y===0)&&(nx<MAIN.x0||nx>MAIN.x1))f.vx=0; // 구르기로는 절벽에서 떨어지지 않음
-    if(f.t>26){f.vx=0;set(f,'idle')}
+    if(f.t%4===0&&f.ground&&Math.abs(f.vx)>4)fx.push({k:'smoke',x:f.x-Math.sign(f.vx)*25,y:f.y+6,t:0});   // 발밑 흙먼지
+    if(f.t>26){f.vx=f.ground?0:f.vx*.5;const o_=F[1-f.i];if(o_&&o_.st!=='dead'&&Math.abs(o_.x-f.x)>4)f.face=o_.x>f.x?1:-1;set(f,f.ground?'idle':'air')}   // 끝나면 상대 쪽을 봄
   } else if(st==='dodge'){
-    f.vx*=.93;if(f.t>28)set(f,f.ground?'idle':'helpless');
+    f.vx*=.93;if(f.t>28){set(f,f.ground?'idle':f.brkDodge?'air':'helpless');f.brkDodge=false}
   } else if(st==='atk'){
     const m=f.move;
-    if(m.c===3&&f.ground&&p.jump&&f.t>m.hit[1]+1&&jump(f))return;   // 3타 킥: 타격이 끝나면 점프로 바로 취소 가능
+    if(m.c===3&&f.ground&&p.jump&&f.t>m.hit[1]+1&&jump(f))return;
+    if(m.c===4&&f.c4Hit&&p.dash&&f.rolls>0&&f.ground){f.cmb=0;f.cmbT=0;f.cd=f.awake>0?42:60;dash(f,h);return}   // 4타가 맞은 뒤 대시로 후딜 끊기 (4타 뒤 쿨타임은 그대로)   // 3타 킥: 타격이 끝나면 점프로 바로 취소 가능
     if(f.charging){ // 스매시 모으기 (최대 1초)
       if((h.smash)&&f.t>=7&&f.charge<60){f.charge++;f.t=7}
       else if(f.t>=7)f.charging=false;
@@ -1551,15 +1562,30 @@ const PN={head:'머리',body:'몸',arm:'팔',leg:'다리'}, PC={head:'#ffe14d',b
 const PARTS=[['head',0,0,21,0],['body',1,2,31,3],
  ['arm',3,4,12,3],['arm',4,5,10,3],['arm',6,7,12,3],['arm',7,8,10,3],
  ['leg',9,10,17,2],['leg',10,11,12,4],['leg',12,13,17,2],['leg',13,14,12,4]];
-const ROLL_MAX=4,ROLL_RE=360;   // 구르기: 4번 다 쓰면 6초 뒤 4번 모두 다시 충전
-const WHEEL_CD=135;   // 물레방아 재사용 대기: 끝난 뒤 2.25초
+const BRK_CD=900,BRK_AFTER=6,BRK_VMAX=18;   // 탈출 대시: 재사용 15초 · 맞고 0.1초 뒤부터 · 날아가는 속도가 18 넘게 빠르면 못 씀 (경기 시작 10초 뒤부터)
+const canBreak=f=>(f.st==='hit'||f.st==='stunned')&&f.t>=BRK_AFTER&&!(f.brkCD>0)&&Math.hypot(f.vx,f.vy)<=BRK_VMAX;
+function breakOut(f,h){ // 경직·스턴·제압을 무시하고 빠져나오는 대시 (대시 횟수는 안 씀)
+  const o=F[1-f.i],away=o&&o.x>f.x?-1:1,d=h.r?1:h.l?-1:away;
+  f.brkCD=BRK_CD;f.stun=0;f.spin=0;f.combo=0;f.roarStun=false;f.charging=false;
+  fx.push({k:'ring',x:f.x,y:f.y+80,t:0},{k:'ring',x:f.x,y:f.y+40,t:3},{k:'text',x:f.x,y:f.y+200,t:0,s:'탈출!'});shake=Math.max(shake,6);sfx('guard');
+  if(f.ground)dash(f,{r:d>0,l:d<0},true);
+  else{f.brkDodge=true;set(f,'dodge');f.inv=22;f.vx=d*9;f.vy=Math.max(f.vy*.3,3)}}   // 공중: 공중 회피처럼 빠져나옴 (끝나도 무력 상태가 아님)
+function guardFace(f,h){ // 가드를 올릴 때 바라보는 방향: 방향키를 누르고 있으면 그쪽, 아니면 상대 쪽
+  if(h.l!==h.r){f.face=h.r?1:-1;return}const o=F[1-f.i];if(o&&o.st!=='dead'&&o.st!=='spawn'&&Math.abs(o.x-f.x)>4)f.face=o.x>f.x?1:-1}
+function dash(f,h,free){ // 대시: 누른 방향(없으면 바라보는 방향)으로 순간적으로 튀어 나감 (무적 19틱 · 27틱 · 거리 약 130)
+  const d=h.r?1:h.l?-1:f.face,o_=F[1-f.i];if(o_&&o_.st!=='dead'&&o_.st!=='spawn'&&Math.abs(o_.x-f.x)>4)f.face=o_.x>f.x?1:-1;   // 대시 내내 상대 쪽을 봄
+  f.bdash=d!==f.face;f.dashBuf=false;f.vx=d*DASH_V;set(f,'roll');f.inv=19;if(!free)f.rolls--;   // bdash: 상대 반대쪽으로 물러나는 백대시
+  fx.push({k:'smoke',x:f.x-d*30,y:f.y+8,t:0},{k:'smoke',x:f.x-d*55,y:f.y+14,t:2})}
+const DASH_V=16,DASH_F=.88,DASH_BUF=4,DASH_CHAIN=12;   // DASH_CHAIN: 대시 시작 12틱(0.2초)부터 다음 대시로 이어짐 (원래는 27틱이 지나야 가능)   // 대시 처음 속도 · 매 틱 감속 (빠르게 튀어 나가서 짧게 미끄러지며 멈춤, 총 약 130)
+const ROLL_MAX=6,ROLL_RE=360;   // 대시: 6번 다 쓰면 6초 뒤 6번 모두 다시 충전
+const WHEEL_CD=390;   // 물레방아 재사용 대기: 끝난 뒤 6.5초
 const WHEEL_MAX=5;   // 물레방아 최대 타수 (2 × 5 = 최대 10 데미지)
 const PIVOT=80, WHEEL_PV=40;   // 물레방아는 몸을 공처럼 말아 땅 위에서 굴러서 회전 중심이 낮음
 const pv=f=>f.st==='atk'&&f.move.wheel?WHEEL_PV:PIVOT;
 function wheelBox(f,part,h){ // 물레방아: 말린 몸(공) 중심에 몸과 같이 도는 정사각형
   const a=-angleOf(f)*f.face,c=Math.cos(a),s=Math.sin(a),cx=f.x,cy=f.y+WHEEL_PV;
   return{part,p:[[-h,-h],[h,-h],[h,h],[-h,h]].map(([x,y])=>[cx+x*c-y*s,cy+x*s+y*c])}}   // 날아갈 때 회전 중심(발에서의 높이)
-const angleOf=f=>f.st==='atk'&&f.move.wheel?(f.t<9?0:(f.t-9)*.42):f.st==='hit'?(f.spin?-f.t*.28*f.spin:-.25*Math.max(0,1-f.t/f.stun)):f.st==='roll'?f.t/26*Math.PI*2:f.st==='stunned'?Math.sin(f.t*.15)*.12:0;
+const angleOf=f=>f.st==='atk'&&f.move.wheel?(f.t<9?0:(f.t-9)*.42):f.st==='hit'?(f.spin?-f.t*.28*f.spin:-.25*Math.max(0,1-f.t/f.stun)):f.st==='roll'?(f.bdash?-.13:.2)*Math.min(1,f.t/3)*Math.max(0,1-Math.max(0,f.t-16)/10):f.st==='stunned'?Math.sin(f.t*.15)*.12:0;
 const rdHgt=f=>{const u=[MAIN,...PLATS].filter(p=>f.x>=p.x0&&f.x<=p.x1&&p.h<=f.y+1).sort((a,b)=>b.h-a.h)[0];return u?f.y-u.h:999};   // 로드스터: 발밑 바닥에서 높이
 function frameOf(f){
   if(f.st==='atk'&&f.move.road&&!f.ground&&f.t>=RD_IN&&f.rdMv)return 'rm_0';   // 공중에서 옆으로 움직이는 중: 뒤 분사
@@ -1571,7 +1597,8 @@ function frameOf(f){
     case 'air':{const af=CHARS[f.ch||0].airFrames;if(af)return af.find(([v])=>f.vy>v)[1]}
       return f.vy>9?'jump_1':f.vy>3?'jump_2':f.vy>-5?'jump_3':'jump_4';
     case 'helpless':return 'jump_4';
-    case 'dodge':case 'roll':return 'jump_3';
+    case 'dodge':return 'jump_3';
+    case 'roll':return f.bdash?cyc('idle',16):cyc('run',4);   // 대시: 앞으로는 달리기 모션 · 백대시는 자세 유지하고 뒤로 미끄러짐
     case 'land':{if(f.crash){const c=CHARS[f.ch||0];if(c.crashFrames)return c.crashFrames[f.t<14?0:f.t<28?1:2]}const sf=CHARS[f.ch||0].slamFrames||['slam_6','slam_7'];
       if(f.slamLand&&CHARS[f.ch||0].slamCatchUp&&f.move&&f.move.seq){const m=f.move;let r=0;m.seq.forEach((s,i)=>{if(f.spkT>=s)r=i});const k=Math.max(0,f.t-1)>>1;if(k<m.seq.length-r)return m.pre+(r+k)}   // 낮은 데서 써서 다 못 보여준 장면은 착지 직후 2틱씩 이어서
       return f.slamLand?(f.t<5?sf[0]:sf[1]):f.t<4?'land_1':'land_2'}   // 내려찍기 착지: 충격 → 웅크림
@@ -1618,18 +1645,20 @@ function strike(f,o,m){
     if(o.shield<=0)shieldBreak(o);
     return;
   }
+  if(m.c===4)f.c4Hit=true;   // 4타가 피해를 줌 → 대시로 끊을 수 있음
   o.pct=Math.min(999,o.pct+dmg);if(isHP()&&o.pct>=HP_MAX){o.pct=HP_MAX;roundKO(o,f)}f.sH++;f.sD+=dmg;f.cN=wasHit?f.cN+1:1;if(f.cN>f.sC)f.sC=f.cN;
   const v=knockback(m,kbPct(o),power)/chs(o).weight*gm;
   const dir=(isMv(m,'rise')||isMv(m,'spike'))?f.face:away;
   let ang=m.ang; if(o.ground&&ang<0)ang=-ang*.9;
   const r=ang*Math.PI/180;
   o.vx=dir*Math.cos(r)*v;o.vy=Math.sin(r)*v;
-  if(m.slam){o.vx=0;o.vy=o.ground?0:-(v+5)}   // 제자리에 눌러 둠 (공중이면 바닥으로 꽂음)
+  if(m.slam){o.vx=0;o.vy=o.ground?0:-(v+5)}   // 내리찍기: 제자리에 눌러 둠
+  if(m.mars||m.mblast){o.vx*=MARS_PIN_KB;o.vy*=MARS_PIN_KB}   // 로켓(직격·폭발): 제압하면서 넉백의 55%만큼 날아감 (공중이면 바닥으로 꽂음)
   if(o.vy>1||o.vy<-1){o.ground=false;o.y+=1}
   o.face=-dir;o.fast=false;o.drop=v>9?20:0;o.charging=false;
   o.jumps=Math.max(o.jumps,1);o.riseUsed=false;o.airDodge=false;o.upLift=false;o.want=0;   // 맞으면 복귀 수단 회복
   o.stun=Math.round(9+v*2.1);o.spin=v>12?1:0;o.combo++;set(o,'hit');
-  if(m.slam){o.stun=Math.min(90,50+(o.pct>>3));o.spin=0}
+  if(m.slam||m.mars||m.mblast){o.stun=Math.round(Math.min(90,50+(o.pct>>3))*gm);o.spin=0}   // 제압 (로켓을 가드했으면 20% 짧게)
   if(m.c&&m.c<4)o.stun=Math.max(o.stun,m.c===3?46:26);   // 1~3타는 다음 타가 이어지게 경직
   o.cmbT=0;o.buf=false;   // 제압: 오래 못 움직임
   stop=3+(dmg>>1);shake=v>10?v:dmg*.6;
@@ -1640,7 +1669,7 @@ function strike(f,o,m){
   if(m.c===4&&CHARS[f.ch||0].id==='musk'){stop+=3;shake=Math.max(shake,15);fx.push({k:'bathit',x:px,y:py,d:f.face,t:0});sfx('heavy')}   // 일론 4타: 묵직한 배트 타격
   if(m.hbutt){stop+=6;shake=Math.max(shake,12);f.vx=-f.face*4;f.vy=6;f.t=Math.max(f.t,31);fx.push({k:'darkburst',x:px,y:py-80,t:0})}   // 박치기 명중: 튕겨 나옴
   if(m.teep){stop+=5;shake=Math.max(shake,10);fx.push({k:'teepwave',x:px,y:py,d:f.face,t:0},{k:'spark',x:px,y:py,t:0,big:1});o.skid=18}   // 딥킥: 큰 충격파 + 밀려나는 흙먼지
-  if(m.slam){shake=16;fx.push({k:'text',x:px,y:py+100,t:0,s:'제압!'})}
+  if(m.slam||m.mars||m.mblast){shake=16;fx.push({k:'text',x:px,y:py+100,t:0,s:'제압!'})}
   fx.push({k:'spark',x:px,y:py,t:0,big:v>13},{k:'text',x:px,y:py+55,t:0,s:m.name+' → '+PN[hurt.part]+' +'+dmg+'%'});
 }
 function text(s,x,y,sz,col,al='center',mw=0){s=tr(s);g.font=`italic 900 ${sz}px system-ui,"Noto Sans KR",sans-serif`;if(mw){const w=g.measureText(s).width;if(w>mw){sz*=mw/w;g.font=`italic 900 ${sz}px system-ui,"Noto Sans KR",sans-serif`}}   // mw: 글자가 길면(다른 언어) 칸에 맞게 줄임
@@ -1782,6 +1811,13 @@ function draw1(f){
     for(const [k,al,ph] of [[1.12,.45,0],[1,.8,2.1]]){const H=230*S*k*(1+Math.sin(tick*.25+ph)*.05),W=H*AURA.width/AURA.height*(1+Math.sin(tick*.19+ph)*.06);
       g.globalAlpha=al*fade;g.drawImage(AURA,f.x-W/2+Math.sin(tick*.13+ph)*3,cy+14-H,W,H)}
     g.restore()}
+  if(f.st==='roll'&&Math.abs(f.vx)>3){ // 대시: 뒤에 남는 잔상 + 바람 선
+    for(let k=3;k>=1;k--){g.save();g.globalAlpha=.32-k*.08;g.filter='brightness(1.7) saturate(.4)';g.translate(f.x-f.vx*2.4*k,SY(f.y));g.scale(f.face,1);g.translate(0,-pv(f));g.rotate(angleOf(f));g.translate(0,pv(f));
+      g.drawImage(im,-an.ax*S,-an.ay*S,im.width*S,im.height*S);g.restore()}
+    g.save();g.strokeStyle='#fff';g.lineCap='round';
+    for(const [hy,len,w] of [[40,70,2],[85,95,3],[130,60,2],[160,45,1.5]]){g.globalAlpha=.55*Math.min(1,Math.abs(f.vx)/10);g.lineWidth=w;const sd=Math.sign(f.vx),x0=f.x-sd*(30+(f.t*7+hy)%20);
+      g.beginPath();g.moveTo(x0,SY(f.y)-hy);g.lineTo(x0-sd*len*Math.abs(f.vx)/16,SY(f.y)-hy);g.stroke()}
+    g.restore()}
   g.save();g.translate(f.x,SY(f.y));g.scale(f.face,1);g.translate(0,-pv(f));g.rotate(angleOf(f));g.translate(0,pv(f));
   if(f.st==='atk'&&f.move.road)g.scale(RD_SC,RD_SC);   // 로드스터: 1~4타가 닿는 크기로 키움
   if(f.inv>0&&(tick>>2)%2)g.globalAlpha=.45;
@@ -1808,7 +1844,7 @@ function draw1(f){
   if(f.st==='stunned')text('★ ★ ★',f.x+Math.sin(tick*.1)*12,SY(f.y)-178,22,'#ffe066');
   if(phase!=='title'&&phase!=='lobby'){g.fillStyle=f.i?'#3d9bff':'#ff8a2a';const y=SY(f.y)-178-(f.st==='stunned'?24:0);g.beginPath();g.moveTo(f.x-8,y);g.lineTo(f.x+8,y);g.lineTo(f.x,y+10);g.fill();
     text((mode==='net'?(f.i===net.me?'나':'상대'):f.i?(mode==='2p'?'2P':mode==='tr'?'연습':'CPU'):'1P')+(mode==='tr'&&f.i===(ctlDummy?1:0)?' · 조종 중':''),f.x,y-5,18,'#fff');
-    if(f.awake>0)text('각성 '+(f.awake/60).toFixed(1)+(f.hbUsed?'':' · 2스킬 박치기'),f.x,y-27,15,'#d9b3ff');else if(f.awakeCD>0&&CHARS[f.ch||0].rSkill==='overflow')text('2스킬 재사용 '+Math.ceil(f.awakeCD/60)+'초',f.x,y-27,14,'#9a9da3');
+    if(f.awake>0)text('각성 '+(f.awake/60).toFixed(1)+(f.hbUsed?'':' · 2스킬 박치기'),f.x,y-27,15,'#d9b3ff');else if(f.awakeCD>0&&CHARS[f.ch||0].rSkill==='overflow')text((f.wheelCD>0?'1스킬 재사용 '+Math.ceil(f.wheelCD/60)+'초 · 2스킬 ':'2스킬 재사용 ')+Math.ceil(f.awakeCD/60)+'초',f.x,y-27,14,'#9a9da3');
     if(f.st==='atk'&&f.move.road){const fu=Math.max(0,f.rdFuel||0)/RD_FUEL;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(f.x-32,y-48,64,6);g.fillStyle=fu>.25?'#ffb46a':'#ff5a4a';g.fillRect(f.x-32,y-48,64*fu,6)}   // 로드스터 공중 분사 연료
     if(f.st==='atk'&&f.move.road)text('로드스터 '+Math.max(0,(RD_IN+RD_T-f.t)/60).toFixed(1)+(f.rdB>0?' · 부스트!':f.rdBc>0?'':' · 2스킬 부스트'),f.x,y-27,15,f.rdB>0?'#9fe6ff':'#e8e9ec');else if(f.st==='atk'&&f.move.mars)text('로켓 '+Math.max(0,(MARS_UP+MARS_T-f.t)/60).toFixed(1),f.x,y-27,15,'#ffb46a');else if(f.marsCD>0&&CHARS[f.ch||0].eSkill==='mars')text('1스킬 재사용 '+Math.ceil(f.marsCD/60)+'초'+(f.rdCD>0?' · 2스킬 '+Math.ceil(f.rdCD/60)+'초':''),f.x,y-27,14,'#9a9da3');else if(f.rdCD>0&&CHARS[f.ch||0].rSkill==='roadster')text('2스킬 재사용 '+Math.ceil(f.rdCD/60)+'초',f.x,y-27,14,'#9a9da3');
     else if(f.wheelCD>0&&CHARS[f.ch||0].eSkill==='wheel'&&!(f.awakeCD>0))text('1스킬 재사용 '+Math.ceil(f.wheelCD/60)+'초',f.x,y-27,14,'#9a9da3')}
@@ -1937,6 +1973,8 @@ function render(){
     g.fillStyle='#34373d';g.fillRect(x+14,694,100,5);g.fillStyle=f.shield<30?'#ff4455':'#9fd4ff';g.fillRect(x+14,694,f.shield,5);
     for(let i=0;i<ROLL_MAX;i++){const rx=x+124+i*13;g.fillStyle=i<f.rolls?'#e8e9ec':'#34373d';g.fillRect(rx,691,10,10);   // 구르기 남은 횟수
       if(f.rolls<=0){g.fillStyle='rgba(232,233,236,.35)';g.fillRect(rx,701-10*f.rollT/ROLL_RE,10,10*f.rollT/ROLL_RE)}}   // 다 쓰면 4칸이 함께 차오름
+    {const bx=x+124+ROLL_MAX*13+8,by=696,ok=!(f.brkCD>0),q=ok?1:1-(f.brkCD||0)/BRK_CD,dm=(r)=>{g.beginPath();g.moveTo(bx,by-r);g.lineTo(bx+r,by);g.lineTo(bx,by+r);g.lineTo(bx-r,by);g.closePath()};   // 탈출 대시 준비 표시 (다이아몬드)
+      g.fillStyle='#34373d';dm(7);g.fill();g.save();dm(7);g.clip();g.fillStyle=ok?(f.st==='hit'||f.st==='stunned')&&(tick>>2)%2?'#fff':'#ffe066':'rgba(255,224,102,.4)';g.fillRect(bx-7,by+7-14*q,14,14*q);g.restore()}
   }
   if(paused)text('일시정지',640,150,40,'#fff');
   if(speed!==1)text('속도 '+speed+'배',640,paused?186:150,22,'#ffe066');   // 위쪽 버튼과 겹치지 않게
@@ -2156,7 +2194,7 @@ function netSnap(){ // 방장: 2틱마다, 지난번과 달라진 값만 보냄 
   if(net.sfxq.length)d.sfx=net.sfxq;
   netSend(d);net.sfxq=[];
 }
-const NKEYS=['l','r','u','d','jump','g','lc','atk','smash','rise'];   // 입력은 숫자 하나(비트)로
+const NKEYS=['l','r','u','d','jump','g','lc','atk','smash','rise','dash'];   // 입력은 숫자 하나(비트)로
 const packK=o=>NKEYS.reduce((n,k,i)=>o[k]?n|1<<i:n,0),unpackK=n=>{const o={};NKEYS.forEach((k,i)=>{o[k]=!!(n>>i&1)});return o};
 function netGuestStep(){ // 참가자: 내 입력(1P 키)을 보내고 방장이 보낸 최신 상태를 그대로 보여 줌
   const h={},p={};for(const k in MAP[0]){h[k]=MAP[0][k].some(c=>keys[c]);p[k]=MAP[0][k].some(c=>pressed.has(c))}
@@ -2235,7 +2273,7 @@ $('nLeave').onclick=e=>{e.target.blur();toTitle()};
 
 // ── 언어 설정 (한국어 원문을 그대로 두고, 화면에 나갈 때만 번역) ──
 const LANGS=[['ko','한국어'],['en','English']];
-const I18N={"CPU 대전":["VS CPU"],"2인 대전":["2 Players"],"연습":["Training"],"온라인 대전":["Online"],"상대를 화면 밖으로 날려 보내세요 · W·S로 고르고 Enter":["Knock your opponent off the screen · W/S to choose, Enter"],"대기화면":["Title"],"다시 시작":["Restart"],"캐릭터":["Fighters"],"조작법":["Controls"],"히트박스":["Hitboxes"],"설정":["Settings"],"일시정지 (P)":["Pause (P)"],"계속하기 (P)":["Resume (P)"],"1프레임 ▶| (N)":["1 frame ▶| (N)"],"속도 (- / =)":["Speed (- / =)"],"더미 조종 (T)":["Control dummy (T)"],"플랫폼 난투 게임 화면":["Platform fighting game screen"],"닫기 (Esc)":["Close (Esc)"],"언어":["Language"],"효과음 볼륨":["Sound volume"],"소리 들어보기":["Test sound"],"CPU 난이도":["CPU level"],"키 설정":["Key bindings"],"바꿀 칸을 누른 뒤 새 키를 입력하세요":["Click a slot, then press the new key"],"키보드 키를 누르거나,":["Press a keyboard key, or"],"이 상자 안에서":["inside this box"],"마우스 버튼을 누르세요 (취소: Esc)":["click a mouse button (cancel: Esc)"],"취소":["Cancel"],"키 기본값으로":["Reset keys"],"동작":["Action"],"기본값으로 되돌렸습니다":["Keys reset to default"],"게임 기능에 쓰는 키입니다":["That key is used by the game"],"인식할 수 없는 키입니다":["Unrecognized key"],"Ctrl·Alt·Win·F1~F12 키는 브라우저 단축키와 겹칠 수 있어 쓸 수 없습니다":["Ctrl, Alt, Win and F1–F12 can clash with browser shortcuts and can’t be used"],"꺼짐":["Off"],"원래 이 키를 쓰던":["previously used by"],"은(는)":[" → now"],"에 쓸 키를 입력하세요":[": press a key"],"키 바꾸기":["change key"],"왼쪽 이동":["Move left"],"오른쪽 이동":["Move right"],"위 (공중 회피 방향)":["Up (air-dodge direction)"],"아래 (빠른 낙하·발판 내려가기)":["Down (fast fall · drop through)"],"점프":["Jump"],"공격":["Attack"],"콤보":["Combo"],"가드 / 공중 회피":["Guard / Air dodge"],"사이드 킥":["Side Kick"],"상승기":["Rising Attack"],"좌클릭":["Left click"],"우클릭":["Right click"],"휠 클릭":["Wheel click"],"마우스 뒤로":["Mouse back"],"마우스 앞으로":["Mouse forward"],"왼쪽 Shift":["Left Shift"],"오른쪽 Shift":["Right Shift"],"숫자패드":["Numpad"],"쉬움":["Easy"],"보통":["Normal"],"어려움":["Hard"],"매우 어려움":["Very hard"],"난이도":["Level"],"캐릭터 선택":["Choose your fighter"],"랜덤":["Random"],"준비 중":["Coming soon"],"시작할 때 무작위로 정해짐":["Picked at random when the match starts"],"1P를 먼저 고르세요":["1P picks first"],"✔ 준비 완료":["✔ Ready"],"선택 중…":["Choosing…"],"연습 더미":["Training dummy"],"CPU 캐릭터 고르기 (랜덤 가능)":["Choose CPU fighter (random OK)"],"1P 캐릭터 고르기":["Choose 1P fighter"],"이동":["move"],"확정":["confirm"],"뒤로":["back"],"또는":["or"],"모두 확정하면 시작 · 마우스로 캐릭터를 눌러도 됩니다 · Esc 대기화면":["Starts when both confirm · You can also click a fighter · Esc: title"],"크래시 더미":["Crash Dummy"],"균형형 · 기본 캐릭터":["All-rounder · default fighter"],"점핑·달리기 모션 · 나머지는 기본 더미 모션":["Own photo motions · same moves as the dummy"],"대기 모션 · 나머지는 기본 더미 모션":["Idle photo motion · other moves like the dummy"],"R: 흘러 넘치는 에너지 · E: 물레방아":["R: Overflowing Energy · E: Waterwheel"],"잽":["Jab"],"1타 잽":["1st: Jab"],"1타 배트":["1st: Bat"],"2타 스트레이트":["2nd: Straight"],"3타 킥":["3rd: Kick"],"4타 회전 발차기":["4th: Spinning Kick"],"슬랩":["Slap"],"손날찌르기":["Spear Hand"],"1인치 펀치":["One-Inch Punch"],"딥킥":["Teep"],"내려찍기":["Slam Down"],"박치기":["Headbutt"],"물레방아":["Waterwheel"],"흘러 넘치는 에너지":["Overflowing Energy"],"흘러 넘치는 에너지!":["Overflowing Energy!"],"각성":["Awakened"],"스턴!":["Stun!"],"가드 브레이크!":["Guard Break!"],"제압!":["Pinned!"],"머리":["Head"],"몸":["Body"],"팔":["Arm"],"다리":["Leg"],"무게":["Weight"],"속도":["Speed"],"1P 오렌지":["1P Orange"],"2P 블루":["2P Blue"],"CPU 블루":["CPU Blue"],"연습용 블루":["Training Blue"],"오렌지":["Orange"],"블루":["Blue"],"나":["You"],"상대":["Rival"],"조종 중":["controlling"],"목숨 ∞":["Lives ∞"],"일시정지":["Paused"],"무승부":["Draw"],"블루 승리!":["Blue wins!"],"오렌지 승리!":["Orange wins!"],"다시 하기":["Rematch"],"캐릭터 다시 고르기":["Choose fighters again"],"R 박치기":["R Headbutt"],"R 재사용":["R ready in"],"캐릭터 설명":["Fighters"],"공통 조작 (모든 캐릭터)":["Shared controls (all fighters)"],"1P 기준 키 · 키 설정을 바꾸면 여기도 바뀜":["1P keys shown · updates when you rebind"],"이동·점프":["Move · Jump"],"점프 (공중에서 한 번 더) ·":["jump (once more in the air) ·"],"빠른 낙하 / 발판 내려가기":["fast fall / drop through platforms"],"이동 ·":["move ·"],"연타 1~4타 (꾹 누르면 자동) · 4타는 상대를 크게 날림 · 4타 뒤 잠깐 쿨타임":["tap for hits 1–4 (hold for auto) · the 4th hit launches far · short cooldown after the 4th"],"빠른 잽":["quick jab"],"같은 방향키 두 번 +":["same direction twice +"],"· 한 발 내딛으며 앞차기로 상대를 멀리 밀어냄":["· step in and push the opponent far away with a front kick"],"공중에서 콤보 4타 차례에":["in the air, on the 4th combo hit"],"· 아래로 내리꽂음 (가드 무시·제압)":["· smash downward (ignores guard · pins)"],"가드·회피":["Guard · Dodge"],"가드 · 가드 중 방향키는 구르기 · 공중에서":["guard · direction while guarding = roll · in the air"],"공중 회피":["air dodge"],"데미지(%)가 쌓일수록 멀리 날아감 · 화면 위쪽 끝까지 날아가면 KO · 세게 날아가다 벽에 부딪히면 튕겨 나옴":["the more damage (%), the farther you fly · fly past the top of the screen = KO · hard launches bounce off walls"],"기본 캐릭터 · 모든 기술이 기준":["Default fighter · every move is the baseline"],"잽 → 스트레이트 → 킥 → 회전 발차기":["Jab → Straight → Kick → Spinning Kick"],"길게 눌러 모으기 · 많이 모을수록 세고, 높은 %에서 KO 기술":["hold to charge · stronger the longer you charge, a KO move at high %"],"위로 솟구치며 때림 · 공중에서 복귀할 때도 씀 (착지 전까지 1번)":["rising strike · also for recovering from the air (once before landing)"],"더미와 판정·데미지·속도는 같고 모션만 다름":["Same hitboxes, damage and speed as the dummy — only the motions differ"],"잽 → 슬랩 → 손날찌르기 → 1인치 펀치 (주먹 따라 직선 바람)":["Jab → Slap → Spear Hand → One-Inch Punch (straight gust along the fist)"],"길게 눌러 모으기":["hold to charge"],"위로 솟구치며 때림 · 공중 복귀용":["rising strike · for air recovery"],"사이드 킥·상승기 대신 고유 스킬 2개 · 공중 복귀 기술 없음":["Two unique skills instead of Side Kick and Rising Attack · no air recovery move"],"· 경기 시작 15초 뒤부터 사용 가능":["· usable from 15 s after the match starts"],"포효 모션 동안":["during the roar"],"무적":["invincible"],"· 포효하는 순간 반경 300px 안의 적을":["· the roar hits enemies within 300px:"],"1.5초 스턴":["1.5 s stun"],"7초 동안 각성 (검은 아우라): 이동 속도 1.25배 · 점프 높이 2.4배 · 공격 속도 1.4배 · 4타 뒤 쿨타임 30%↓ ·":["Awakened for 7 s (black aura): move speed ×1.25 · jump height ×2.4 · attack speed ×1.4 · cooldown after 4th hit −30% ·"],"더블 점프 불가":["no double jump"],"각성이 끝나면 13초 뒤 다시 사용 가능 (머리 위에 남은 시간 표시)":["usable again 13 s after it ends (time shown above the head)"],"각성 중":["while awakened"],"· 각성할 때마다 1번":["· once per awakening"],"웅크렸다가 바라보는 방향으로 날아가 머리로 들이받음 · 20 데미지":["crouch, then fly forward and ram with the head · 20 damage"],"가드·구르기·공중 회피로 못 막음":["can’t be stopped by guard, roll or air dodge"],"→ 점프로 넘기거나 멀리 피해야 함":["→ jump over it or get far away"],"날아가는 동안은 머리만 맞음 · 착지하면 엎어졌다 일어나는 빈틈":["only the head can be hit while flying · lands face-down and is open while getting up"],"· 몸을 말고 앞으로 굴러감":["· curl up and roll forward"],"닿을 때마다 2 데미지 · 한 번 구를 때 최대 5타 (10 데미지)":["2 damage per hit · up to 5 hits per roll (10 damage)"],"구르는 중 방향키로 방향 바꾸기":["steer with the direction keys while rolling"],"가드에 막힌 것도 5타 안에 포함":["blocked hits count toward the 5"],"끝나면 2.25초 뒤 다시 사용 가능":["usable again 2.25 s after it ends"],"R 스킬":["R skill"],"E 스킬":["E skill"],"(공중에서 한 번 더) ·":["(once more in the air) ·"],"낙하":["Fall"],"1~4타 ·":["hits 1–4 ·"],"(캐릭터마다 다름)":["(differs per fighter)"],"가드":["Guard"],"· 가드 중 방향키 구르기 · 공중에서 공중 회피":["· direction while guarding = roll · in the air = air dodge"],"구르기":["Roll"],"4번 · 다 쓰면 6초 뒤 4번 모두 충전 (가드 게이지 옆 네모 칸)":["4 rolls · when all are used, all 4 return after 6 s (squares next to the guard bar)"],"2P (2인 대전)":["2P (2-player mode)"],"모드별":["By mode"],"캐릭터 고르기":["Choosing fighters"],"방향키 이동 · 공격 키나 Enter로 확정 · 가드 키로 취소":["directions to move · Attack or Enter to confirm · Guard to cancel"],"일시정지 P · 1프레임 N · 속도 - / = · 더미 조종 T":["pause P · 1 frame N · speed - / = · control dummy T"],"둘 다 자기 1P 키로 조작 · Esc로 캐릭터 다시 고르기":["both players use their own 1P keys · Esc to pick fighters again"],"공통":["Always"],"히트박스 H · 대기화면 Esc · 키는 설정에서 바꾸기":["hitboxes H · title Esc · rebind keys in Settings"],"한 명이 방을 만들고, 다른 한 명이 방 코드로 참가하세요.":["One player creates a room, the other joins with its code."],"한 명이 방을 만들고, 다른 한 명이 방 코드로 참가하세요. (같은 와이파이가 아니어도 돼요)":["One player creates a room, the other joins with its code. (You don’t need the same Wi-Fi)"],"방 만들기":["Create room"],"코드":["Code"],"방 코드":["Room code"],"참가":["Join"],"복사":["Copy"],"내 캐릭터 고르기":["Choose your fighter"],"대전 시작":["Start match"],"나가기":["Leave"],"방장이 시작하기를 기다리는 중":["Waiting for the host to start"],"상대 캐릭터":["Rival’s fighter"],"고르는 중":["choosing"],"방을 만드는 중…":["Creating room…"],"방을 만들었어요. 친구에게 아래 방 코드를 알려 주세요.":["Room created. Tell your friend the code below."],"친구가 들어오는 중…":["Your friend is joining…"],"친구가 들어왔어요! 캐릭터를 고르고 대전 시작을 누르세요.":["Your friend joined! Pick a fighter and press Start match."],"방에 들어왔어요! 캐릭터를 고르고 방장이 시작하기를 기다리세요.":["You’re in! Pick a fighter and wait for the host to start."],"방에 들어가는 중…":["Joining room…"],"방 코드 5자리를 입력해 주세요.":["Enter the 5-character room code."],"방 코드를 복사했어요":["Room code copied"],"그 코드의 방을 찾을 수 없어요. 코드를 다시 확인해 주세요.":["No room with that code. Please check the code."],"연결 서버에 닿지 못했어요. 인터넷 연결을 확인해 주세요.":["Couldn’t reach the connection server. Check your internet."],"이 브라우저는 온라인 대전을 지원하지 않아요. 크롬이나 엣지를 써 주세요.":["This browser doesn’t support online play. Please use Chrome or Edge."],"연결하지 못했어요. 다시 시도해 주세요.":["Couldn’t connect. Please try again."],"연결에 문제가 생겼어요. 다시 시도해 주세요.":["Connection problem. Please try again."],"온라인 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.":["Couldn’t load the online tools. Check your internet."],"상대와 게임 버전이 달라요. 둘 다 Ctrl+F5로 새로고침해서 최신 버전으로 맞춘 뒤 다시 연결해 주세요.":["You and your rival have different game versions. Both press Ctrl+F5 to update, then connect again."],"상대와 연결이 끊겼어요.":["Lost connection to your rival."],"상대가 나갔어요.":["Your rival left."],"대기실 · 캐릭터를 다시 고를 수 있어요.":["Lobby · you can pick fighters again."],"방은 찾았지만 네트워크가 기기끼리 연결하는 걸 막고 있어요. 학교·회사 와이파이에서 자주 생겨요. 학교 와이파이를 쓰는 쪽이 휴대폰 핫스팟으로 바꾸면 대부분 돼요.":["Room found, but the network is blocking device-to-device connections. This often happens on school or office Wi-Fi. Switching the player on school Wi-Fi to a phone hotspot usually fixes it."],"연결이 너무 오래 걸려요. 둘 다 Ctrl+F5로 새로고침한 뒤 다시 해 보고, 학교 와이파이라면 휴대폰 핫스팟으로 해 보세요.":["Connecting is taking too long. Both press Ctrl+F5 and try again; on school Wi-Fi, try a phone hotspot."],"연결 진단":["Connection test"],"진단 중… (10초쯤 걸려요)":["Testing… (about 10 s)"],"온라인 연결 도구 불러오기":["Loading the online tools"],"결과: 이 네트워크는 연결 도구 사이트를 막고 있어요. 핫스팟을 쓰세요.":["Result: this network blocks the online tools site. Use a phone hotspot."],"연결 서버 (방 만들기·찾기)":["Connection server (create/find rooms)"],"직접 연결 준비":["Direct connection"],"중계 서버":["Relay server"],"결과: 이 네트워크는 연결 서버를 막고 있어요. 이 와이파이로는 온라인 대전이 어려워요. 휴대폰 핫스팟을 쓰세요.":["Result: this network blocks the connection server. Online play won’t work on this Wi-Fi. Use a phone hotspot."],"결과: 이 기기는 준비됐어요. 상대 기기에서도 진단해서 둘 다 ✔인지 확인하세요.":["Result: this device is ready. Run the test on your rival’s device too and check both are ✔."],"결과: 중계 서버가 막혀 있어요. 상대가 집이나 핫스팟이면 될 수 있지만, 둘 다 이 와이파이면 어려워요.":["Result: the relay server is blocked. It may work if your rival is at home or on a hotspot, but not if you’re both on this Wi-Fi."],"결과: 기기끼리 연결하는 기능이 막혀 있어요. VPN 확장 프로그램이 있다면 끄고 다시 진단하거나, 휴대폰 핫스팟을 쓰세요.":["Result: device-to-device connections are blocked. If you have a VPN extension, turn it off and test again, or use a phone hotspot."],"(이 화면을 캡처해서 보내 주세요)":["(Take a screenshot of this and send it)"],"중계 서버 (학교 와이파이용)":["Relay server (for school Wi-Fi)"],"둘 다 학교 와이파이처럼 직접 연결이 막힌 곳에서 필요해요. Metered에서 받은 사용자 이름과 비밀번호를 넣으면 이 컴퓨터에만 저장돼요.":["Needed when direct connections are blocked, e.g. both on school Wi-Fi. Enter the username and password from Metered; they’re saved only on this computer."],"사용자 이름":["Username"],"비밀번호":["Password"],"저장":["Save"],"지우기":["Clear"],"✔ 저장됨 · 연결 진단으로 중계 서버가 되는지 확인해 보세요":["✔ Saved · run the connection test to check the relay"],"저장된 정보 없음":["Nothing saved"],"사용자 이름과 비밀번호를 둘 다 넣어 주세요":["Enter both username and password"],"나 ·":["You ·"],"내 게임 버전":["My game version"],"3타 훅":["3rd: Hook"],"체력전 · 체력 100":["Stamina \u00b7 100 HP"],"체력전 · 체력 150":["Stamina \u00b7 150 HP"],"체력전 · 체력 200":["Stamina \u00b7 200 HP"],"체력전 · 체력 300":["Stamina \u00b7 300 HP"],"경기 방식  ◀ 체력전 · 체력 150 · 3판 2선승 ▶":["Rule  \u25c0 Stamina \u00b7 150 HP \u00b7 best of 3 \u25b6"],"경기 방식  ◀ 목숨전 · 목숨 3개 ▶":["Rule  \u25c0 Stock \u00b7 3 lives \u25b6"],"경기 방식":["Match rule"],"목숨전 (목숨 3개)":["Stock (3 lives)"],"체력전 (체력 150 · 3판 2선승)":["Stamina (150 HP \u00b7 best of 3)"],"이긴 라운드":["Rounds won"],"가드하고 있으면":["while guarding:"],"피해·넉백 15% 감소":["damage and knockback −15%"],"가드 −15%":["Guard −15%"],"1스킬":["Skill 1"],"2스킬":["Skill 2"],"1스킬: 물레방아 · 2스킬: 흘러 넘치는 에너지":["Skill 1: Waterwheel \u00b7 Skill 2: Overflowing Energy"],"1스킬: 화성갈끄니까!":["Skill 1: Off to Mars!"],"1스킬: 화성갈끄니까! · 2스킬: 로드스터":["Skill 1: Off to Mars! · Skill 2: Roadster"],"부스트 들이받기":["Boost Ram"],"분사 화염":["Thruster Flame"],"로드스터":["Roadster"],"2스킬 · 흘러 넘치는 에너지":["Skill 2 \u00b7 Overflowing Energy"],"1스킬 · 물레방아":["Skill 1 \u00b7 Waterwheel"],"승리!":["Victory!"],"패배":["Defeated"],"남은 목숨":["Stocks left"],"준 피해":["Damage dealt"],"맞힌 횟수":["Hits landed"],"최대 콤보":["Max combo"],"3타 풀스윙":["3rd: Full Swing"],"2타 하이킥":["2nd: High Kick"],"4타 내려치기":["4th: Overhead Smash"],"화성갈끄니까!":["Off to Mars!"],"E: 화성갈끄니까!":["E: Off to Mars!"],"점프킥":["Jump Kick"],"2타 리버샷":["2nd: Liver Shot"],"한국어":["한국어"]};
+const I18N={"CPU 대전":["VS CPU"],"2인 대전":["2 Players"],"연습":["Training"],"온라인 대전":["Online"],"상대를 화면 밖으로 날려 보내세요 · W·S로 고르고 Enter":["Knock your opponent off the screen · W/S to choose, Enter"],"대기화면":["Title"],"다시 시작":["Restart"],"캐릭터":["Fighters"],"조작법":["Controls"],"히트박스":["Hitboxes"],"설정":["Settings"],"일시정지 (P)":["Pause (P)"],"계속하기 (P)":["Resume (P)"],"1프레임 ▶| (N)":["1 frame ▶| (N)"],"속도 (- / =)":["Speed (- / =)"],"더미 조종 (T)":["Control dummy (T)"],"플랫폼 난투 게임 화면":["Platform fighting game screen"],"닫기 (Esc)":["Close (Esc)"],"언어":["Language"],"효과음 볼륨":["Sound volume"],"소리 들어보기":["Test sound"],"CPU 난이도":["CPU level"],"키 설정":["Key bindings"],"바꿀 칸을 누른 뒤 새 키를 입력하세요":["Click a slot, then press the new key"],"키보드 키를 누르거나,":["Press a keyboard key, or"],"이 상자 안에서":["inside this box"],"마우스 버튼을 누르세요 (취소: Esc)":["click a mouse button (cancel: Esc)"],"취소":["Cancel"],"키 기본값으로":["Reset keys"],"동작":["Action"],"기본값으로 되돌렸습니다":["Keys reset to default"],"게임 기능에 쓰는 키입니다":["That key is used by the game"],"인식할 수 없는 키입니다":["Unrecognized key"],"Ctrl·Alt·Win·F1~F12 키는 브라우저 단축키와 겹칠 수 있어 쓸 수 없습니다":["Ctrl, Alt, Win and F1–F12 can clash with browser shortcuts and can’t be used"],"꺼짐":["Off"],"원래 이 키를 쓰던":["previously used by"],"은(는)":[" → now"],"에 쓸 키를 입력하세요":[": press a key"],"키 바꾸기":["change key"],"왼쪽 이동":["Move left"],"오른쪽 이동":["Move right"],"위 (공중 회피 방향)":["Up (air-dodge direction)"],"아래 (빠른 낙하·발판 내려가기)":["Down (fast fall · drop through)"],"점프":["Jump"],"공격":["Attack"],"콤보":["Combo"],"가드 / 공중 회피":["Guard / Air dodge"],"사이드 킥":["Side Kick"],"상승기":["Rising Attack"],"좌클릭":["Left click"],"우클릭":["Right click"],"휠 클릭":["Wheel click"],"마우스 뒤로":["Mouse back"],"마우스 앞으로":["Mouse forward"],"왼쪽 Shift":["Left Shift"],"오른쪽 Shift":["Right Shift"],"숫자패드":["Numpad"],"쉬움":["Easy"],"보통":["Normal"],"어려움":["Hard"],"매우 어려움":["Very hard"],"난이도":["Level"],"캐릭터 선택":["Choose your fighter"],"랜덤":["Random"],"준비 중":["Coming soon"],"시작할 때 무작위로 정해짐":["Picked at random when the match starts"],"1P를 먼저 고르세요":["1P picks first"],"✔ 준비 완료":["✔ Ready"],"선택 중…":["Choosing…"],"연습 더미":["Training dummy"],"CPU 캐릭터 고르기 (랜덤 가능)":["Choose CPU fighter (random OK)"],"1P 캐릭터 고르기":["Choose 1P fighter"],"이동":["move"],"확정":["confirm"],"뒤로":["back"],"또는":["or"],"모두 확정하면 시작 · 마우스로 캐릭터를 눌러도 됩니다 · Esc 대기화면":["Starts when both confirm · You can also click a fighter · Esc: title"],"크래시 더미":["Crash Dummy"],"균형형 · 기본 캐릭터":["All-rounder · default fighter"],"점핑·달리기 모션 · 나머지는 기본 더미 모션":["Own photo motions · same moves as the dummy"],"대기 모션 · 나머지는 기본 더미 모션":["Idle photo motion · other moves like the dummy"],"R: 흘러 넘치는 에너지 · E: 물레방아":["R: Overflowing Energy · E: Waterwheel"],"잽":["Jab"],"1타 잽":["1st: Jab"],"1타 배트":["1st: Bat"],"2타 스트레이트":["2nd: Straight"],"3타 킥":["3rd: Kick"],"4타 회전 발차기":["4th: Spinning Kick"],"슬랩":["Slap"],"손날찌르기":["Spear Hand"],"1인치 펀치":["One-Inch Punch"],"딥킥":["Teep"],"내려찍기":["Slam Down"],"박치기":["Headbutt"],"물레방아":["Waterwheel"],"흘러 넘치는 에너지":["Overflowing Energy"],"흘러 넘치는 에너지!":["Overflowing Energy!"],"각성":["Awakened"],"스턴!":["Stun!"],"가드 브레이크!":["Guard Break!"],"제압!":["Pinned!"],"머리":["Head"],"몸":["Body"],"팔":["Arm"],"다리":["Leg"],"무게":["Weight"],"속도":["Speed"],"1P 오렌지":["1P Orange"],"2P 블루":["2P Blue"],"CPU 블루":["CPU Blue"],"연습용 블루":["Training Blue"],"오렌지":["Orange"],"블루":["Blue"],"나":["You"],"상대":["Rival"],"조종 중":["controlling"],"목숨 ∞":["Lives ∞"],"일시정지":["Paused"],"무승부":["Draw"],"블루 승리!":["Blue wins!"],"오렌지 승리!":["Orange wins!"],"다시 하기":["Rematch"],"캐릭터 다시 고르기":["Choose fighters again"],"R 박치기":["R Headbutt"],"R 재사용":["R ready in"],"캐릭터 설명":["Fighters"],"공통 조작 (모든 캐릭터)":["Shared controls (all fighters)"],"1P 기준 키 · 키 설정을 바꾸면 여기도 바뀜":["1P keys shown · updates when you rebind"],"이동·점프":["Move · Jump"],"점프 (공중에서 한 번 더) ·":["jump (once more in the air) ·"],"빠른 낙하 / 발판 내려가기":["fast fall / drop through platforms"],"이동 ·":["move ·"],"연타 1~4타 (꾹 누르면 자동) · 4타는 상대를 크게 날림 · 4타 뒤 잠깐 쿨타임":["tap for hits 1–4 (hold for auto) · the 4th hit launches far · short cooldown after the 4th"],"빠른 잽":["quick jab"],"같은 방향키 두 번 +":["same direction twice +"],"· 한 발 내딛으며 앞차기로 상대를 멀리 밀어냄":["· step in and push the opponent far away with a front kick"],"공중에서 콤보 4타 차례에":["in the air, on the 4th combo hit"],"· 아래로 내리꽂음 (가드 무시·제압)":["· smash downward (ignores guard · pins)"],"가드·회피":["Guard · Dodge"],"가드 · 가드 중 방향키는 구르기 · 공중에서":["guard · direction while guarding = roll · in the air"],"공중 회피":["air dodge"],"데미지(%)가 쌓일수록 멀리 날아감 · 화면 위쪽 끝까지 날아가면 KO · 세게 날아가다 벽에 부딪히면 튕겨 나옴":["the more damage (%), the farther you fly · fly past the top of the screen = KO · hard launches bounce off walls"],"기본 캐릭터 · 모든 기술이 기준":["Default fighter · every move is the baseline"],"잽 → 스트레이트 → 킥 → 회전 발차기":["Jab → Straight → Kick → Spinning Kick"],"길게 눌러 모으기 · 많이 모을수록 세고, 높은 %에서 KO 기술":["hold to charge · stronger the longer you charge, a KO move at high %"],"위로 솟구치며 때림 · 공중에서 복귀할 때도 씀 (착지 전까지 1번)":["rising strike · also for recovering from the air (once before landing)"],"더미와 판정·데미지·속도는 같고 모션만 다름":["Same hitboxes, damage and speed as the dummy — only the motions differ"],"잽 → 슬랩 → 손날찌르기 → 1인치 펀치 (주먹 따라 직선 바람)":["Jab → Slap → Spear Hand → One-Inch Punch (straight gust along the fist)"],"길게 눌러 모으기":["hold to charge"],"위로 솟구치며 때림 · 공중 복귀용":["rising strike · for air recovery"],"사이드 킥·상승기 대신 고유 스킬 2개 · 공중 복귀 기술 없음":["Two unique skills instead of Side Kick and Rising Attack · no air recovery move"],"· 경기 시작 15초 뒤부터 사용 가능":["· usable from 15 s after the match starts"],"포효 모션 동안":["during the roar"],"무적":["invincible"],"· 포효하는 순간 반경 300px 안의 적을":["· the roar hits enemies within 300px:"],"1.5초 스턴":["1.5 s stun"],"7초 동안 각성 (검은 아우라): 이동 속도 1.25배 · 점프 높이 2.4배 · 공격 속도 1.4배 · 4타 뒤 쿨타임 30%↓ ·":["Awakened for 7 s (black aura): move speed ×1.25 · jump height ×2.4 · attack speed ×1.4 · cooldown after 4th hit −30% ·"],"더블 점프 불가":["no double jump"],"각성이 끝나면 13초 뒤 다시 사용 가능 (머리 위에 남은 시간 표시)":["usable again 13 s after it ends (time shown above the head)"],"각성 중":["while awakened"],"· 각성할 때마다 1번":["· once per awakening"],"웅크렸다가 바라보는 방향으로 날아가 머리로 들이받음 · 20 데미지":["crouch, then fly forward and ram with the head · 20 damage"],"가드·대시·공중 회피로 못 막음":["can’t be stopped by guard, dash or air dodge"],"→ 점프로 넘기거나 멀리 피해야 함":["→ jump over it or get far away"],"날아가는 동안은 머리만 맞음 · 착지하면 엎어졌다 일어나는 빈틈":["only the head can be hit while flying · lands face-down and is open while getting up"],"· 몸을 말고 앞으로 굴러감":["· curl up and roll forward"],"닿을 때마다 2 데미지 · 한 번 구를 때 최대 5타 (10 데미지)":["2 damage per hit · up to 5 hits per roll (10 damage)"],"구르는 중 방향키로 방향 바꾸기":["steer with the direction keys while rolling"],"가드에 막힌 것도 5타 안에 포함":["blocked hits count toward the 5"],"끝나면 2.25초 뒤 다시 사용 가능":["usable again 2.25 s after it ends"],"R 스킬":["R skill"],"E 스킬":["E skill"],"(공중에서 한 번 더) ·":["(once more in the air) ·"],"낙하":["Fall"],"1~4타 ·":["hits 1–4 ·"],"(캐릭터마다 다름)":["(differs per fighter)"],"가드":["Guard"],"· 가드 중 방향키 구르기 · 공중에서 공중 회피":["· direction while guarding = roll · in the air = air dodge"],"구르기":["Roll"],"4번 · 다 쓰면 6초 뒤 4번 모두 충전 (가드 게이지 옆 네모 칸)":["4 rolls · when all are used, all 4 return after 6 s (squares next to the guard bar)"],"2P (2인 대전)":["2P (2-player mode)"],"모드별":["By mode"],"캐릭터 고르기":["Choosing fighters"],"방향키 이동 · 공격 키나 Enter로 확정 · 가드 키로 취소":["directions to move · Attack or Enter to confirm · Guard to cancel"],"일시정지 P · 1프레임 N · 속도 - / = · 더미 조종 T":["pause P · 1 frame N · speed - / = · control dummy T"],"둘 다 자기 1P 키로 조작 · Esc로 캐릭터 다시 고르기":["both players use their own 1P keys · Esc to pick fighters again"],"공통":["Always"],"히트박스 H · 대기화면 Esc · 키는 설정에서 바꾸기":["hitboxes H · title Esc · rebind keys in Settings"],"한 명이 방을 만들고, 다른 한 명이 방 코드로 참가하세요.":["One player creates a room, the other joins with its code."],"한 명이 방을 만들고, 다른 한 명이 방 코드로 참가하세요. (같은 와이파이가 아니어도 돼요)":["One player creates a room, the other joins with its code. (You don’t need the same Wi-Fi)"],"방 만들기":["Create room"],"코드":["Code"],"방 코드":["Room code"],"참가":["Join"],"복사":["Copy"],"내 캐릭터 고르기":["Choose your fighter"],"대전 시작":["Start match"],"나가기":["Leave"],"방장이 시작하기를 기다리는 중":["Waiting for the host to start"],"상대 캐릭터":["Rival’s fighter"],"고르는 중":["choosing"],"방을 만드는 중…":["Creating room…"],"방을 만들었어요. 친구에게 아래 방 코드를 알려 주세요.":["Room created. Tell your friend the code below."],"친구가 들어오는 중…":["Your friend is joining…"],"친구가 들어왔어요! 캐릭터를 고르고 대전 시작을 누르세요.":["Your friend joined! Pick a fighter and press Start match."],"방에 들어왔어요! 캐릭터를 고르고 방장이 시작하기를 기다리세요.":["You’re in! Pick a fighter and wait for the host to start."],"방에 들어가는 중…":["Joining room…"],"방 코드 5자리를 입력해 주세요.":["Enter the 5-character room code."],"방 코드를 복사했어요":["Room code copied"],"그 코드의 방을 찾을 수 없어요. 코드를 다시 확인해 주세요.":["No room with that code. Please check the code."],"연결 서버에 닿지 못했어요. 인터넷 연결을 확인해 주세요.":["Couldn’t reach the connection server. Check your internet."],"이 브라우저는 온라인 대전을 지원하지 않아요. 크롬이나 엣지를 써 주세요.":["This browser doesn’t support online play. Please use Chrome or Edge."],"연결하지 못했어요. 다시 시도해 주세요.":["Couldn’t connect. Please try again."],"연결에 문제가 생겼어요. 다시 시도해 주세요.":["Connection problem. Please try again."],"온라인 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.":["Couldn’t load the online tools. Check your internet."],"상대와 게임 버전이 달라요. 둘 다 Ctrl+F5로 새로고침해서 최신 버전으로 맞춘 뒤 다시 연결해 주세요.":["You and your rival have different game versions. Both press Ctrl+F5 to update, then connect again."],"상대와 연결이 끊겼어요.":["Lost connection to your rival."],"상대가 나갔어요.":["Your rival left."],"대기실 · 캐릭터를 다시 고를 수 있어요.":["Lobby · you can pick fighters again."],"방은 찾았지만 네트워크가 기기끼리 연결하는 걸 막고 있어요. 학교·회사 와이파이에서 자주 생겨요. 학교 와이파이를 쓰는 쪽이 휴대폰 핫스팟으로 바꾸면 대부분 돼요.":["Room found, but the network is blocking device-to-device connections. This often happens on school or office Wi-Fi. Switching the player on school Wi-Fi to a phone hotspot usually fixes it."],"연결이 너무 오래 걸려요. 둘 다 Ctrl+F5로 새로고침한 뒤 다시 해 보고, 학교 와이파이라면 휴대폰 핫스팟으로 해 보세요.":["Connecting is taking too long. Both press Ctrl+F5 and try again; on school Wi-Fi, try a phone hotspot."],"연결 진단":["Connection test"],"진단 중… (10초쯤 걸려요)":["Testing… (about 10 s)"],"온라인 연결 도구 불러오기":["Loading the online tools"],"결과: 이 네트워크는 연결 도구 사이트를 막고 있어요. 핫스팟을 쓰세요.":["Result: this network blocks the online tools site. Use a phone hotspot."],"연결 서버 (방 만들기·찾기)":["Connection server (create/find rooms)"],"직접 연결 준비":["Direct connection"],"중계 서버":["Relay server"],"결과: 이 네트워크는 연결 서버를 막고 있어요. 이 와이파이로는 온라인 대전이 어려워요. 휴대폰 핫스팟을 쓰세요.":["Result: this network blocks the connection server. Online play won’t work on this Wi-Fi. Use a phone hotspot."],"결과: 이 기기는 준비됐어요. 상대 기기에서도 진단해서 둘 다 ✔인지 확인하세요.":["Result: this device is ready. Run the test on your rival’s device too and check both are ✔."],"결과: 중계 서버가 막혀 있어요. 상대가 집이나 핫스팟이면 될 수 있지만, 둘 다 이 와이파이면 어려워요.":["Result: the relay server is blocked. It may work if your rival is at home or on a hotspot, but not if you’re both on this Wi-Fi."],"결과: 기기끼리 연결하는 기능이 막혀 있어요. VPN 확장 프로그램이 있다면 끄고 다시 진단하거나, 휴대폰 핫스팟을 쓰세요.":["Result: device-to-device connections are blocked. If you have a VPN extension, turn it off and test again, or use a phone hotspot."],"(이 화면을 캡처해서 보내 주세요)":["(Take a screenshot of this and send it)"],"중계 서버 (학교 와이파이용)":["Relay server (for school Wi-Fi)"],"둘 다 학교 와이파이처럼 직접 연결이 막힌 곳에서 필요해요. Metered에서 받은 사용자 이름과 비밀번호를 넣으면 이 컴퓨터에만 저장돼요.":["Needed when direct connections are blocked, e.g. both on school Wi-Fi. Enter the username and password from Metered; they’re saved only on this computer."],"사용자 이름":["Username"],"비밀번호":["Password"],"저장":["Save"],"지우기":["Clear"],"✔ 저장됨 · 연결 진단으로 중계 서버가 되는지 확인해 보세요":["✔ Saved · run the connection test to check the relay"],"저장된 정보 없음":["Nothing saved"],"사용자 이름과 비밀번호를 둘 다 넣어 주세요":["Enter both username and password"],"나 ·":["You ·"],"내 게임 버전":["My game version"],"3타 훅":["3rd: Hook"],"· 누른 방향(없으면 앞)으로 순간적으로 튀어 나감 · 잠깐 무적 · 상대를 지나칠 수 있음 · 가드 중·공중에서도 가능":["· burst toward the held direction (forward if none) · brief invincibility · can pass through the opponent · also works while guarding or in the air"],"· 6번 · 다 쓰면 6초 뒤 6번 모두 충전 (가드 게이지 옆 네모 칸) · 4타가 맞은 뒤에 쓰면 후딜을 끊고 대시":["· 6 dashes · when all are used, all 6 return after 6 s (squares next to the guard bar) · after the 4th hit lands, dash to cancel its recovery"],"탈출!":["Break!"],"탈출 대시":["Break Dash"],"맞아서 못 움직일 때(경직·스턴·제압)":["while you can't move after a hit (hitstun · stun · pinned)"],"· 빠져나오며 잠깐 무적 · 15초마다 1번 (가드 게이지 옆 노란 다이아몬드) · 아주 세게 날아가는 중엔 못 씀":["· escape with brief invincibility · once every 15 s (yellow diamond next to the guard bar) · not while flying very fast"],"가드 · 공중에서":["guard · in the air"],"대시":["Dash"],"· 누른 방향(없으면 앞)으로 순간적으로 튀어 나감 · 잠깐 무적 · 상대를 지나칠 수 있음 · 가드 중에도 가능":["· burst toward the held direction (forward if none) · brief invincibility · can pass through the opponent · also works while guarding"],"· 공중에서 공중 회피":["· in the air = air dodge"],"· 6번 · 다 쓰면 6초 뒤 6번 모두 충전 (가드 게이지 옆 네모 칸)":["· 6 dashes · when all are used, all 6 return after 6 s (squares next to the guard bar)"],"체력전 · 체력 100":["Stamina \u00b7 100 HP"],"체력전 · 체력 150":["Stamina \u00b7 150 HP"],"체력전 · 체력 200":["Stamina \u00b7 200 HP"],"체력전 · 체력 300":["Stamina \u00b7 300 HP"],"경기 방식  ◀ 체력전 · 체력 150 · 3판 2선승 ▶":["Rule  \u25c0 Stamina \u00b7 150 HP \u00b7 best of 3 \u25b6"],"경기 방식  ◀ 목숨전 · 목숨 3개 ▶":["Rule  \u25c0 Stock \u00b7 3 lives \u25b6"],"경기 방식":["Match rule"],"목숨전 (목숨 3개)":["Stock (3 lives)"],"체력전 (체력 150 · 3판 2선승)":["Stamina (150 HP \u00b7 best of 3)"],"이긴 라운드":["Rounds won"],"가드하고 있으면":["while guarding:"],"피해·넉백 15% 감소":["damage and knockback −15%"],"가드 −15%":["Guard −15%"],"1스킬":["Skill 1"],"2스킬":["Skill 2"],"1스킬: 물레방아 · 2스킬: 흘러 넘치는 에너지":["Skill 1: Waterwheel \u00b7 Skill 2: Overflowing Energy"],"1스킬: 화성갈끄니까!":["Skill 1: Off to Mars!"],"1스킬: 화성갈끄니까! · 2스킬: 로드스터":["Skill 1: Off to Mars! · Skill 2: Roadster"],"부스트 들이받기":["Boost Ram"],"분사 화염":["Thruster Flame"],"로드스터":["Roadster"],"2스킬 · 흘러 넘치는 에너지":["Skill 2 \u00b7 Overflowing Energy"],"1스킬 · 물레방아":["Skill 1 \u00b7 Waterwheel"],"승리!":["Victory!"],"패배":["Defeated"],"남은 목숨":["Stocks left"],"준 피해":["Damage dealt"],"맞힌 횟수":["Hits landed"],"최대 콤보":["Max combo"],"3타 풀스윙":["3rd: Full Swing"],"2타 하이킥":["2nd: High Kick"],"4타 내려치기":["4th: Overhead Smash"],"화성갈끄니까!":["Off to Mars!"],"E: 화성갈끄니까!":["E: Off to Mars!"],"점프킥":["Jump Kick"],"2타 리버샷":["2nd: Liver Shot"],"한국어":["한국어"]};
 const I18P=[["^1스킬 재사용 (\\d+)초 · 2스킬 (\\d+)초$",["Skill 1 in {1}s · Skill 2 in {2}s"]],["^경기 방식  ◀ 체력전 · 체력 (\\d+) · 3판 2선승 ▶$",["Rule  ◀ Stamina · {1} HP · best of 3 ▶"]],["^(.+) 또는 클릭으로 바꾸기$",["{1} or click to change"]],["^▶ 다시 하기  \\[(.+)\\]$",["▶ Play again  [{1}]"]],["^Esc · (.+)$",["Esc · {T1}"]],["^(나|상대|1P|2P|CPU) · (.+)$",["{T1} · {2}"]],["^(\\d+(?:\\.\\d+)?)배$",["{1}×"]],["^속도 (\\S+)배$",["Speed {1}×"]],["^(\\dP) (.+) 키 바꾸기$",["Change {1} key: {T2}"]],["^(\\dP) (.+)에 쓸 키를 입력하세요$",["{1} {T2}: press a key"]],["^연결 서버에 접속했어요\\. 방 (\\w+)을\\(를\\) 찾는 중…$",["Connected to the server. Looking for room {1}…"]],["^상대 기기를 찾았어요\\. 직접 연결을 시도하는 중… \\((\\d+)초\\)$",["Found your rival. Connecting directly… ({1}s)"]],["^2스킬 재사용 (\\d+)초$",["Skill 2 ready in {1}s"]],["^1스킬 재사용 (\\d+)초$",["Skill 1 ready in {1}s"]],["^로켓 (\\S+)$",["Rocket {1}"]],["^로드스터 (\\S+)$",["Roadster {1}"]],["^로드스터 (\\S+) · 부스트!$",["Roadster {1} · Boost!"]],["^로드스터 (\\S+) · 2스킬 부스트$",["Roadster {1} · Skill 2 Boost"]],["^각성 ([\\d.]+)$",["Awakened {1}"]],["^각성 ([\\d.]+) · 2스킬 박치기$",["Awakened {1} · Skill 2 Headbutt"]],["^방 코드를 복사했어요: (\\w+)$",["Room code copied: {1}"]],["^상대 캐릭터: (.+)$",["Rival’s fighter: {T1}"]],["^다시 하기: (.+?) 또는 (.+?) · (.+?): Esc$",["Rematch: {T1} or {T2} · {T3}: Esc"]],["^난이도  ◀ (.+) ▶$",["Level  ◀ {T1} ▶"]]].map(([r,t])=>[new RegExp(r),t]);
 const I18U={"초":["s"]};
 let LANG=(()=>{try{const v=localStorage.getItem('dummyfight.lang');if(LANGS.some(l=>l[0]===v))return v}catch(e){}const n=(navigator.language||'ko').slice(0,2).toLowerCase();return LANGS.some(l=>l[0]===n)?n:'ko'})();
